@@ -4,6 +4,8 @@ Project 3b for *Generative AI for Software Development* (Dr. Jillian Aurisano, U
 
 The system reads a university or CS department policy on generative AI and labels it on four codebook dimensions (stance, tone, AI-as-collaborator, disclosure). Every label must cite a quote that appears word for word in the policy. It reuses the 26-policy corpus from Project 2 ([cs-ai-policy](https://github.com/AbhiChanGit/cs-ai-policy)).
 
+Repository: https://github.com/AbhiChanGit/policy-agents (release tag v1.0.0). A 7-minute presentation deck is in the course submission folder, not in this repo.
+
 | Document | What is in it |
 |---|---|
 | [DESIGN.md](DESIGN.md) | The problem, why multi-agent instead of a single agent, agent roles, how the agents were specified |
