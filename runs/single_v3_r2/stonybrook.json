@@ -1,0 +1,68 @@
+{
+ "id": "stonybrook",
+ "pipeline": "single",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "AI may be used in undergraduate classes if and only if the instructor permits it in writing.",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "AI may not be used as a wholesale substitute for the work expected of students.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "AI use must be attributed (e.g., you must cite your sources and how they were used).",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.15,
+   "input_tokens": 2619,
+   "output_tokens": 291,
+   "cost_usd": 0.0031757000000000005,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "AI may be used in undergraduate classes if and only if the instructor permits it in writing."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "AI may not be used as a wholesale substitute for the work expected of students.",
+    "benefit_count": 1,
+    "risk_count": 1,
+    "procedure_count": 5,
+    "main_message": "neither",
+    "model_label": "cautious"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "AI use must be attributed (e.g., you must cite your sources and how they were used)."
+   }
+  }
+ }
+}

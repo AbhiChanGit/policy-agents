@@ -1,0 +1,63 @@
+{
+ "id": "uc",
+ "pipeline": "single",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Communicate with your instructors about the acceptability and appropriate use of AI",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "AI is a powerful partner.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "AI is a powerful partner.",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.17,
+   "input_tokens": 2023,
+   "output_tokens": 224,
+   "cost_usd": 0.0024460999999999997,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Communicate with your instructors about the acceptability and appropriate use of AI"
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "AI is a powerful partner."
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "AI is a powerful partner."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  }
+ }
+}

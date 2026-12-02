@@ -1,0 +1,68 @@
+{
+ "id": "stanford",
+ "pipeline": "single",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "The purpose of this guidance is not to prohibit the use of Generative AI, but to provide a framework for its",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "However, students must document and disclose any other uses of AI related to coursework.",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.93,
+   "input_tokens": 2597,
+   "output_tokens": 297,
+   "cost_usd": 0.0067864,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning"
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "The purpose of this guidance is not to prohibit the use of Generative AI, but to provide a framework for its",
+    "benefit_count": 2,
+    "risk_count": 1,
+    "procedure_count": 4,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "However, students must document and disclose any other uses of AI related to coursework."
+   }
+  }
+ }
+}

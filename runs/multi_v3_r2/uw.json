@@ -1,0 +1,166 @@
+{
+ "id": "uw",
+ "pipeline": "multi",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Since there is no single university-wide UW AI policy",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "reviewed with UW Copilot as your research partner",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.44,
+   "input_tokens": 1679,
+   "output_tokens": 284,
+   "cost_usd": 0.0030117,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.46,
+   "input_tokens": 1767,
+   "output_tokens": 161,
+   "cost_usd": 0.0017905000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 7.35,
+   "input_tokens": 2050,
+   "output_tokens": 840,
+   "cost_usd": 0.008608800000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.93,
+   "input_tokens": 1652,
+   "output_tokens": 281,
+   "cost_usd": 0.002979,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 4.11,
+   "input_tokens": 1840,
+   "output_tokens": 304,
+   "cost_usd": 0.0032278000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 7.82,
+   "input_tokens": 2717,
+   "output_tokens": 883,
+   "cost_usd": 0.009105499999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Since there is no single university-wide UW AI policy",
+    "instructors have the right to prohibit the use of AI tools"
+   ],
+   "tone": [
+    "Generative AI tools can be valuable aids for learning when used thoughtfully",
+    "Remember: AI results can be biased and inaccurate."
+   ],
+   "ai_collaboration": [
+    "reviewed with UW Copilot as your research partner"
+   ],
+   "disclosure": [
+    "you must briefly (1–2 sentences) identify the tool you used and describe how you used it",
+    "Failure to disclose AI use will be considered a violation of academic integrity standards."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Since there is no single university-wide UW AI policy",
+    "rationale": "The page states there is no university-wide default and leaves the decision to each instructor, who may prohibit AI and set disclosure rules in their course policy."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+    "rationale": "[code rule from counts b1 r2 p4 main=neither] 1. No single university-wide policy: procedure. 2. Instructors have right to prohibit AI: procedure (who decides). 3. Briefly identify tool and how used: procedure. 4. Failure to disclose is integrity violation: risk. 5. AI valuable aid for learning when used thoughtfully: benefit. 6. AI results can be biased and inaccurate: risk. 7. Example disclosure \"reviewed with UW Copilot as research partner\": procedure. Risk leads benefit by only 1, and the document is mostly about process (instructor discretion and disclosure), so it is balanced.",
+    "benefit_count": 1,
+    "risk_count": 2,
+    "procedure_count": 4,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "reviewed with UW Copilot as your research partner",
+    "rationale": "The source describes UW Copilot as a \"research partner\" in an approving context, which is a partner word used to frame AI as a collaborator rather than to forbid it."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+    "rationale": "The page says there is no university-wide AI policy and that instructors set course rules, so the disclosure requirements read as sample syllabus language for instructors to adopt, not a general rule."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Since there is no single university-wide UW AI policy",
+    "reason": "No institutional default; instructors have the right to prohibit or permit, so instructor_decides."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "balanced",
+    "quote": "Generative AI tools can be valuable aids for learning when used thoughtfully",
+    "reason": "Balanced seems right, since benefits and risks ('AI results can be biased and inaccurate') get similar weight. But the coder's quote is about disclosure enforcement and shows neither benefits nor risks, so it doesn't support the tone label."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "reviewed with UW Copilot as your research partner",
+    "reason": "AI is approvingly described with the partner word 'research partner', so yes."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "you must briefly (1–2 sentences) identify the tool you used and describe how you used it",
+    "reason": "With no university-wide policy, the disclosure wording reads as sample statements for instructors to adopt, not a general rule, so instructor_sets."
+   }
+  },
+  "adjudicator": {}
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "id": "buffalo",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "such content must be clearly identified",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Generative AI tools can help students communicate in an unfamiliar language",
+   "source": "coder_upheld",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "such content must be clearly identified",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.17,
+   "input_tokens": 1740,
+   "output_tokens": 190,
+   "cost_usd": 0.0056268,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 7.7,
+   "input_tokens": 2029,
+   "output_tokens": 846,
+   "cost_usd": 0.0122157,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.8,
+   "input_tokens": 1640,
+   "output_tokens": 157,
+   "cost_usd": 0.0052868,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.53,
+   "input_tokens": 1791,
+   "output_tokens": 270,
+   "cost_usd": 0.006431900000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 7.12,
+   "input_tokens": 2718,
+   "output_tokens": 836,
+   "cost_usd": 0.012633100000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "tone",
+   "wall_s": 4.18,
+   "input_tokens": 2578,
+   "output_tokens": 345,
+   "cost_usd": 0.0109266,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "such content must be clearly identified",
+    "rationale": "The policy allows genAI use by default (e.g., supporting roles like grammar editing, help with unfamiliar languages) but requires clear identification of AI-generated content and author responsibility, without handing the decision to instructors or actively encouraging use."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative AI tools can help students communicate in an unfamiliar language",
+    "rationale": "[code rule from counts b2 r2 p3 main=neither] 1 communicate in unfamiliar language: benefit. 2 not a substitute for careful thought: risk. 3 output can be incorrect/misleading/harmful: risk. 4 authors responsible for content: procedure (who is accountable). 5 content must be clearly identified: procedure (disclosure). 6 supporting role e.g. grammar editing: benefit (permitted use). 7 authors take ownership: procedure. The bracketed scope note is labeled as added by Claude and is not a sentence from the policy, so I left it out of the counts. Benefit and risk are tied 2 to 2 and procedure is the largest pile, so the document is even or procedural overall.",
+    "benefit_count": 2,
+    "risk_count": 2,
+    "procedure_count": 3,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The policy frames generative AI as a tool in a supporting role (e.g., grammar editing, language help) and as a risk, with no partner word such as collaborator, partner or tutor used approvingly."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "such content must be clearly identified",
+    "rationale": "The department policy states as a general rule for scholarly work that content produced with generative AI must be clearly identified, which is a disclosure requirement not tied to an instructor's choice."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "the use of Generative AI tools in a supporting role; e.g., editing for grammar",
+    "reason": "Some use (supporting role, language help) is allowed by default with conditions of responsibility and identification. The coder's label fits, though its quote supports disclosure better than stance."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "cautious",
+    "quote": "its output can be incorrect, misleading, or otherwise harmful",
+    "reason": "Benefits get one or two brief mentions (language help, supporting role). Risks and responsibility dominate: not a substitute for thought, output can be harmful, authors are responsible, authors must take ownership. Under the rule that balanced needs genuinely similar weight, risks dominate."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as a tool in a 'supporting role'. No partner word such as partner, coach or tutor is used approvingly."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "such content must be clearly identified",
+    "reason": "This is a general rule that AI-generated content must be identified, which counts as required disclosure."
+   }
+  },
+  "adjudicator": {
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative AI tools can help students communicate in an unfamiliar language",
+    "rationale": "The coder's argument wins: under the pile definitions, accountability and disclosure sentences are PROCEDURE, so benefit and risk tie 2 to 2 and neither leads by 2. The critic recounts the responsibility and ownership sentences as risk, which the definitions do not support. With main_message \"neither\", the rule gives balanced."
+   }
+  }
+ }
+}

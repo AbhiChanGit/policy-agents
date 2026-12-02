@@ -1,0 +1,201 @@
+{
+ "id": "acc",
+ "pipeline": "multi",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "Students must learn how to use AI effectively and responsibly as part of their workforce preparation.",
+   "source": "critic",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Students must learn how to use AI effectively and responsibly as part of their workforce preparation.",
+   "source": "coder_upheld",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "AI is a tool to enhance learning, not a substitute for learning.",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "You must disclose any AI tool used in completing your work.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.67,
+   "input_tokens": 1720,
+   "output_tokens": 370,
+   "cost_usd": 0.0038758000000000004,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.6,
+   "input_tokens": 1860,
+   "output_tokens": 197,
+   "cost_usd": 0.0021598,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 6.02,
+   "input_tokens": 2125,
+   "output_tokens": 677,
+   "cost_usd": 0.0069863,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.32,
+   "input_tokens": 1710,
+   "output_tokens": 159,
+   "cost_usd": 0.0055283,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.28,
+   "input_tokens": 1868,
+   "output_tokens": 160,
+   "cost_usd": 0.0017906000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 8.88,
+   "input_tokens": 2755,
+   "output_tokens": 1137,
+   "cost_usd": 0.0116493,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "stance",
+   "wall_s": 4.71,
+   "input_tokens": 2275,
+   "output_tokens": 412,
+   "cost_usd": 0.010302699999999998,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "tone",
+   "wall_s": 6.18,
+   "input_tokens": 2534,
+   "output_tokens": 598,
+   "cost_usd": 0.0132806,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Instructors may explicitly allow, restrict, or require AI use in specific assignments.",
+    "Using AI during exams, quizzes, or assessments labeled \"No AI Assistance.\"",
+    "Drafting code snippets (with modification and verification)",
+    "Learning through AI explanations"
+   ],
+   "tone": [
+    "AI is a tool to enhance learning, not a substitute for learning.",
+    "Students must learn how to use AI effectively and responsibly as part of their workforce preparation.",
+    "Failure to disclose AI use when required constitutes academic dishonesty."
+   ],
+   "ai_collaboration": [
+    "AI is a tool to enhance learning, not a substitute for learning.",
+    "Learning through AI explanations"
+   ],
+   "disclosure": [
+    "You must disclose any AI tool used in completing your work.",
+    "Failure to disclose AI use when required constitutes academic dishonesty."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "You must disclose any AI tool used in completing your work.",
+    "rationale": "The policy permits student AI use by default (e.g., drafting code snippets with modification and verification, learning through explanations) with conditions like disclosure and no AI on exams labeled \"No AI Assistance,\" while instructors may adjust per assignment."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Students must learn how to use AI effectively and responsibly as part of their workforce preparation.",
+    "rationale": "[code rule from counts b4 r2 p2 main=benefit] 1. AI as tool to enhance learning: benefit. 2. Learn AI for workforce preparation: benefit. 3. Instructors allow/restrict/require: procedure. 4. Must disclose AI tools: procedure. 5. Failure to disclose is academic dishonesty: risk. 6. No AI during exams labeled \"No AI Assistance\": risk (prohibition). 7. Drafting code snippets with modification and verification: benefit (permitted use). 8. Learning through AI explanations: benefit (permitted use).",
+    "benefit_count": 4,
+    "risk_count": 2,
+    "procedure_count": 2,
+    "main_message": "benefit",
+    "model_label": "positive"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "AI is a tool to enhance learning, not a substitute for learning.",
+    "rationale": "The document frames AI only as a tool and resource, with no partner word such as collaborator, tutor, coach or assistant used approvingly."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "You must disclose any AI tool used in completing your work.",
+    "rationale": "The department policy states as a general rule, not in sample text, that students must disclose any AI tool used, and non-disclosure is treated as academic dishonesty."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "disagree",
+    "suggested_label": "encouraged",
+    "quote": "Students must learn how to use AI effectively and responsibly as part of their workforce preparation.",
+    "reason": "The policy explicitly says students must learn to use AI as part of workforce preparation and lists learning through AI explanations and drafting code as acceptable uses. Instructors may even require AI use. This fits 'encouraged' (explicitly encourages learning genAI, integrated into curriculum). The coder's quote is about disclosure and does not support a stance label."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "balanced",
+    "quote": "Failure to disclose AI use when required constitutes academic dishonesty.",
+    "reason": "Benefits (enhances learning, workforce preparation) and constraints (not a substitute, disclosure, academic dishonesty, no AI on exams) carry similar weight, and the text is mostly procedural. Under the codebook this is balanced, not benefit-dominant."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "no",
+    "quote": "AI is a tool to enhance learning, not a substitute for learning.",
+    "reason": "AI is described only as a tool, with no partner word such as partner, coach or tutor."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "required",
+    "quote": "You must disclose any AI tool used in completing your work.",
+    "reason": "This is a general rule that students must disclose AI use."
+   }
+  },
+  "adjudicator": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "Students must learn how to use AI effectively and responsibly as part of their workforce preparation.",
+    "rationale": "The critic's argument wins because the policy goes beyond permitting AI use and says students must learn to use it as workforce preparation, which meets the \"explicitly encourages students to use or learn genAI\" rule, while the coder's disclosure quote describes a condition and not the default stance."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Students must learn how to use AI effectively and responsibly as part of their workforce preparation.",
+    "rationale": "The coder's argument wins: its count of 4 benefit, 2 risk and 2 procedure sentences gives benefit a lead of 2, which makes the label positive under the rule. The critic's \"similar weight\" claim doesn't match the sentence-level tally, because only two sentences are clear risk items (the dishonesty penalty and the exam prohibition)."
+   }
+  }
+ }
+}

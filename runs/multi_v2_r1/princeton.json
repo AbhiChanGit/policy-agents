@@ -1,0 +1,174 @@
+{
+ "id": "princeton",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "students cannot use outside tutors, whether that tutor is an AI bot or not.",
+   "source": "critic",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "We can’t ignore these tools, and I think that’s become that much more evident even in the last six months,",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "students cannot use outside tutors, whether that tutor is an AI bot or not.",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.52,
+   "input_tokens": 1650,
+   "output_tokens": 260,
+   "cost_usd": 0.005970700000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.66,
+   "input_tokens": 1778,
+   "output_tokens": 160,
+   "cost_usd": 0.0054203,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.64,
+   "input_tokens": 1973,
+   "output_tokens": 390,
+   "cost_usd": 0.0075604,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.53,
+   "input_tokens": 1633,
+   "output_tokens": 172,
+   "cost_usd": 0.0053503000000000005,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.36,
+   "input_tokens": 1764,
+   "output_tokens": 145,
+   "cost_usd": 0.0050154,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.65,
+   "input_tokens": 2679,
+   "output_tokens": 752,
+   "cost_usd": 0.0116371,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "stance",
+   "wall_s": 3.16,
+   "input_tokens": 2144,
+   "output_tokens": 185,
+   "cost_usd": 0.0075087,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Princeton’s policies have remained the same as before the introduction of generative AI",
+    "explicit about their AI/ChatGPT policies in course syllabi",
+    "students cannot use outside tutors, whether that tutor is an AI bot or not."
+   ],
+   "tone": [
+    "We can’t ignore these tools, and I think that’s become that much more evident even in the last six months,"
+   ],
+   "ai_collaboration": [
+    "students cannot use outside tutors, whether that tutor is an AI bot or not."
+   ],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "explicit about their AI/ChatGPT policies in course syllabi",
+    "rationale": "The text sets no university-wide default for genAI use and leaves each instructor to state their own AI policy in the course syllabus."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "We can’t ignore these tools, and I think that’s become that much more evident even in the last six months,",
+    "rationale": "Sorting the four policy sentences: (1) \"Princeton's policies have remained the same as before the introduction of generative AI\" = PROCEDURE. (2) \"explicit about their AI/ChatGPT policies in course syllabi\" = PROCEDURE. (3) \"students cannot use outside tutors, whether that tutor is an AI bot or not\" = RISK (prohibition). (4) \"We can't ignore these tools...\" = BENEFIT, a weak one that acknowledges the tools' importance and encourages engagement. Counts: benefit 1, risk 1, procedure 2. The counts are within 1 of each other and most of the text is procedural. Neither side is the main message, so the label is balanced. The quote is the most representative sentence, since it recognizes the tools' significance without warning or endorsing."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "students cannot use outside tutors, whether that tutor is an AI bot or not.",
+    "rationale": "The partner word \"tutor\" is used only to forbid AI use, and the rest of the document frames AI as a tool to be governed, not approvingly as a collaborator."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The document does not mention disclosing, citing, or attributing AI use; it only refers to syllabus-level AI policies and a ban on outside tutors."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "disagree",
+    "suggested_label": "prohibited_by_default",
+    "quote": "students cannot use outside tutors, whether that tutor is an AI bot or not.",
+    "reason": "The document states a default rule: AI bots are treated like outside tutors, which students cannot use. Instructors may be explicit in syllabi, but the tie-break says to code the default when both a default and an instructor override exist. That makes this prohibited_by_default, not instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text is mostly procedural and neutral, with a mild acknowledgement that the tools can't be ignored. Balanced is reasonable."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The only partner-type word is 'tutor', and it appears in a prohibition. The rule says a partner word used only to forbid is coded no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text has no general rule on disclosure, citation or attribution."
+   }
+  },
+  "adjudicator": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "students cannot use outside tutors, whether that tutor is an AI bot or not.",
+    "rationale": "The critic's argument won: the text states a default that AI bots are treated like outside tutors and are not allowed, and the tie-break says to code the default over instructor-level syllabus statements."
+   }
+  }
+ }
+}

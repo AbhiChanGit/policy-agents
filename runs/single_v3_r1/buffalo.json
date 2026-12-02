@@ -1,0 +1,68 @@
+{
+ "id": "buffalo",
+ "pipeline": "single",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "the use of Generative AI tools in a supporting role; e.g., editing for grammar",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Generative AI is not a substitute for careful, thoughtful, well-reasoned thought",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "such content must be clearly identified",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 6.09,
+   "input_tokens": 2584,
+   "output_tokens": 632,
+   "cost_usd": 0.010084399999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "the use of Generative AI tools in a supporting role; e.g., editing for grammar"
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative AI is not a substitute for careful, thoughtful, well-reasoned thought",
+    "benefit_count": 2,
+    "risk_count": 2,
+    "procedure_count": 3,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "such content must be clearly identified"
+   }
+  }
+ }
+}

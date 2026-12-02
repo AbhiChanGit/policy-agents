@@ -1,0 +1,163 @@
+{
+ "id": "oregonstate",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "Students may use AI tools when course policies explicitly permit it.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "AI tools have become a part of how work is being done: in industry, in research, and increasingly in the classroom.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "When you use AI on permitted work, disclose it at the point of submission:",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.96,
+   "input_tokens": 1728,
+   "output_tokens": 390,
+   "cost_usd": 0.0040766,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 4.25,
+   "input_tokens": 1899,
+   "output_tokens": 174,
+   "cost_usd": 0.0019337,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.4,
+   "input_tokens": 1689,
+   "output_tokens": 186,
+   "cost_usd": 0.0020327,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 4.27,
+   "input_tokens": 1750,
+   "output_tokens": 162,
+   "cost_usd": 0.0017988000000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 4.19,
+   "input_tokens": 1693,
+   "output_tokens": 163,
+   "cost_usd": 0.0018031,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.33,
+   "input_tokens": 2789,
+   "output_tokens": 456,
+   "cost_usd": 0.009932199999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Students may use AI tools when course policies explicitly permit it.",
+    "While individual faculty will set course-specific rules, this document provides the common floor and vocabulary.",
+    "AI use exists on a spectrum from light assistance at one end to full content generation at the other.",
+    "GitHub Copilot, VS Code or Cursor assistants, and similar IDE features fall within this policy"
+   ],
+   "tone": [
+    "AI tools have become a part of how work is being done: in industry, in research, and increasingly in the classroom."
+   ],
+   "ai_collaboration": [
+    "AI use exists on a spectrum from light assistance at one end to full content generation at the other.",
+    "GitHub Copilot, VS Code or Cursor assistants, and similar IDE features fall within this policy"
+   ],
+   "disclosure": [
+    "When you use AI on permitted work, disclose it at the point of submission:",
+    "A one-line disclosure is sufficient in most cases."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "Students may use AI tools when course policies explicitly permit it.",
+    "rationale": "The default is that AI use is allowed only when course policies explicitly permit it, which is prohibition unless an instructor permits it, even though faculty set course-specific rules."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "AI tools have become a part of how work is being done: in industry, in research, and increasingly in the classroom.",
+    "rationale": "The policy is largely procedural and neutral (permitted use, disclosure, scope), with no emphasis on either benefits or risks beyond acknowledging AI's presence in work."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document treats AI as a tool to be permitted, disclosed and scoped (e.g., \"assistants\" appears only as a product label for IDE features, not as a partner role described approvingly), with no collaborator framing."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "When you use AI on permitted work, disclose it at the point of submission:",
+    "rationale": "The document states as a general (common floor) rule that students must disclose AI use on permitted work at submission, with a one-line disclosure usually sufficient."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students may use AI tools when course policies explicitly permit it.",
+    "reason": "Default is use only when explicitly permitted, which matches prohibited_by_default; the faculty-set rules are the override, and the tie-break codes the default."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI tools have become a part of how work is being done: in industry, in research, and increasingly in the classroom.",
+    "reason": "The text is mostly procedural and neutral, with no dominant emphasis on benefits or risks, so balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI appears only as a tool or product, and 'assistants' is a product label for IDE features. No partner word is used approvingly."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "When you use AI on permitted work, disclose it at the point of submission:",
+    "reason": "This is a general rule that students must disclose AI use, which matches required."
+   }
+  },
+  "adjudicator": {}
+ }
+}

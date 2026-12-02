@@ -1,0 +1,68 @@
+{
+ "id": "brown",
+ "pipeline": "single",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "the faculty have full agency to establish their policy.",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.11,
+   "input_tokens": 2514,
+   "output_tokens": 260,
+   "cost_usd": 0.0028552,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "the faculty have full agency to establish their policy."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front.",
+    "benefit_count": 0,
+    "risk_count": 0,
+    "procedure_count": 3,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  }
+ }
+}

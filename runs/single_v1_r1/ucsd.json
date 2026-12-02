@@ -1,0 +1,63 @@
+{
+ "id": "ucsd",
+ "pipeline": "single",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "The consortium offers six turnkey courses that integrate generative AI into the curriculum.",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "They have transformed the way programmers write software.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.12,
+   "input_tokens": 1972,
+   "output_tokens": 217,
+   "cost_usd": 0.005491,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "The consortium offers six turnkey courses that integrate generative AI into the curriculum."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "They have transformed the way programmers write software."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  }
+ }
+}

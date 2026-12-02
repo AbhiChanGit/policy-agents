@@ -1,0 +1,68 @@
+{
+ "id": "acc",
+ "pipeline": "single",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "Drafting code snippets (with modification and verification)",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "AI is a tool to enhance learning, not a substitute for learning.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "You must disclose any AI tool used in completing your work.",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.54,
+   "input_tokens": 2577,
+   "output_tokens": 270,
+   "cost_usd": 0.013004,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "Drafting code snippets (with modification and verification)"
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "AI is a tool to enhance learning, not a substitute for learning.",
+    "benefit_count": 3,
+    "risk_count": 1,
+    "procedure_count": 4,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "You must disclose any AI tool used in completing your work."
+   }
+  }
+ }
+}

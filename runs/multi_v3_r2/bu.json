@@ -1,0 +1,181 @@
+{
+ "id": "bu",
+ "pipeline": "multi",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "Students are encouraged to learn how to use AI tools",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Students are encouraged to learn how to use AI tools",
+   "source": "coder_upheld",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.36,
+   "input_tokens": 1676,
+   "output_tokens": 314,
+   "cost_usd": 0.0033114,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 2.64,
+   "input_tokens": 1782,
+   "output_tokens": 157,
+   "cost_usd": 0.001752,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.39,
+   "input_tokens": 2105,
+   "output_tokens": 620,
+   "cost_usd": 0.0102597,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.77,
+   "input_tokens": 1642,
+   "output_tokens": 140,
+   "cost_usd": 0.001568,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 2.76,
+   "input_tokens": 1811,
+   "output_tokens": 144,
+   "cost_usd": 0.0016249000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.73,
+   "input_tokens": 2658,
+   "output_tokens": 483,
+   "cost_usd": 0.0050996,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "tone",
+   "wall_s": 5.19,
+   "input_tokens": 2438,
+   "output_tokens": 473,
+   "cost_usd": 0.0116466,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Students are encouraged to learn how to use AI tools",
+    "For educators, the policy creates a baseline to ensure fair grading for both those who do and do not use AI tools."
+   ],
+   "tone": [
+    "Students are encouraged to learn how to use AI tools",
+    "to enhance, not damage—their developing writing, coding, and communications skills.",
+    "The GAIA policy stresses transparency, fairness, and honoring relevant stakeholders",
+    "CDS challenges the rest of the university to think through how they can take generative AI seriously"
+   ],
+   "ai_collaboration": [],
+   "disclosure": [
+    "The GAIA policy stresses transparency, fairness, and honoring relevant stakeholders"
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "rationale": "The policy explicitly encourages students to learn to use AI tools to enhance their skills, with transparency and fairness as supporting principles."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "rationale": "[code rule from counts b3 r0 p2 main=benefit] 1. Students encouraged to learn AI tools: benefit. 2. Enhance, not damage, skills: benefit. 3. Baseline for fair grading for users and non-users: procedure. 4. GAIA stresses transparency, fairness, stakeholders: procedure. 5. CDS challenges university to take generative AI seriously: benefit (encouragement). No restrictions, penalties or warnings appear in the text.",
+    "benefit_count": 3,
+    "risk_count": 0,
+    "procedure_count": 2,
+    "main_message": "benefit",
+    "model_label": "positive"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document describes AI only as tools to be used transparently and fairly, with no partner/collaborator/tutor/assistant-role framing of AI."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "No sentence mentions disclosing, citing, or attributing AI use; \"transparency\" alone is a general value statement, not a disclosure requirement."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "reason": "Explicit encouragement of students to learn AI tools matches the 'encouraged' rule."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "balanced",
+    "quote": "The GAIA policy stresses transparency, fairness, and honoring relevant stakeholders",
+    "reason": "Benefits (encouragement) are paired with the concern about damaging skills and fairness in grading, and the framing is procedural. The 'enhance, not damage' wording gives risks similar weight, so 'balanced' fits better than 'positive'."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No partner word such as partner, coach, tutor or assistant-as-role is used. AI is described only as a tool."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "Transparency is mentioned as a principle, but there is no explicit rule that students must disclose, cite or attribute AI use. 'not_stated' is the closest fit."
+   }
+  },
+  "adjudicator": {
+   "tone": {
+    "label": "positive",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "rationale": "The coder's argument wins: benefit leads risk 3 to 0, which meets the 2-point threshold for positive, and even if \"enhance, not damage\" were counted as risk, the main message of promoting AI use would still give positive."
+   }
+  }
+ }
+}

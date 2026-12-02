@@ -1,0 +1,161 @@
+{
+ "id": "gatech",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world.",
+   "source": "coder_upheld",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "You should never include in your assignment anything that was not written directly by you without proper citation",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.37,
+   "input_tokens": 1728,
+   "output_tokens": 186,
+   "cost_usd": 0.0055388,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.39,
+   "input_tokens": 2017,
+   "output_tokens": 577,
+   "cost_usd": 0.0094777,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.25,
+   "input_tokens": 1628,
+   "output_tokens": 178,
+   "cost_usd": 0.0054488,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.22,
+   "input_tokens": 1779,
+   "output_tokens": 166,
+   "cost_usd": 0.0053439,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 8.87,
+   "input_tokens": 2780,
+   "output_tokens": 1037,
+   "cost_usd": 0.0148911,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "stance",
+   "wall_s": 3.41,
+   "input_tokens": 2203,
+   "output_tokens": 206,
+   "cost_usd": 0.0088205,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world.",
+    "rationale": "The policy treats AI like collaboration (allowed with citation and own work) and explicitly says students need to learn to use AI effectively, which signals encouragement rather than mere conditional permission."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world.",
+    "rationale": "[code rule from counts b4 r2 p1 main=benefit] 1 Joyner not stopping AI: benefit. 2 AI treated like collaboration: procedure. 3 welcome to discuss ideas/work with others: benefit. 4 all work must be your own: risk. 5 never include unwritten work without citation: risk. 6 use AI interaction as learning experience: benefit. 7 students need AI skills for real world: benefit.",
+    "benefit_count": 4,
+    "risk_count": 2,
+    "procedure_count": 1,
+    "main_message": "benefit",
+    "model_label": "positive"
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+    "rationale": "The policy approvingly frames AI as an assistant and likens it to collaboration with other people, encouraging students to use it as a learning experience."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "You should never include in your assignment anything that was not written directly by you without proper citation",
+    "rationale": "The policy states generally that any AI-generated content in submitted work must be properly cited, which is a general citation/attribution requirement rather than an instructor option."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "disagree",
+    "suggested_label": "permitted_with_conditions",
+    "quote": "However, all work you submit must be your own.",
+    "reason": "The default is that AI use is allowed like collaboration with people, with limits (work must be your own, cite anything not written by you). The coder's quote is a rationale for learning AI, not an explicit encouragement or curricular integration, so the permitted-with-conditions default applies."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "positive",
+    "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world.",
+    "reason": "Benefits and welcoming framing dominate; the limits are procedural rather than risk-focused."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "yes",
+    "quote": "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+    "reason": "AI is approvingly framed as an assistant and likened to collaboration with people."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "required",
+    "quote": "You should never include in your assignment anything that was not written directly by you without proper citation",
+    "reason": "General rule that non-original content, including AI output, must be cited."
+   }
+  },
+  "adjudicator": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world.",
+    "rationale": "The coder's argument wins: the text explicitly says students need to learn to use AI effectively and encourages using AI interaction as a learning experience, which meets the \"explicitly encourages students to use or learn genAI\" rule beyond mere conditional permission."
+   }
+  }
+ }
+}

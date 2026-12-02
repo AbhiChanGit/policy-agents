@@ -1,0 +1,155 @@
+{
+ "id": "mit",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "The committee emphasizes how important it is that our students feel sure about when, where, and why AI is prohibited, allowed, or required.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.39,
+   "input_tokens": 1679,
+   "output_tokens": 259,
+   "cost_usd": 0.006076700000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.37,
+   "input_tokens": 1864,
+   "output_tokens": 186,
+   "cost_usd": 0.0060243,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.35,
+   "input_tokens": 1981,
+   "output_tokens": 333,
+   "cost_usd": 0.0070224,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.37,
+   "input_tokens": 1645,
+   "output_tokens": 154,
+   "cost_usd": 0.0052183,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.3,
+   "input_tokens": 1793,
+   "output_tokens": 133,
+   "cost_usd": 0.0050114,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.3,
+   "input_tokens": 2708,
+   "output_tokens": 407,
+   "cost_usd": 0.0083031,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+    "Every class should have a clear and prominently posted policy on the use of generative AI;",
+    "Instructors use an easily understandable format to communicate what is and is not permitted",
+    "The committee emphasizes how important it is that our students feel sure about when, where, and why AI is prohibited, allowed, or required."
+   ],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+    "rationale": "MIT sets no Institute-wide default and leaves each instructor to set and clearly communicate whether AI is prohibited, allowed, or required in their class."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "The committee emphasizes how important it is that our students feel sure about when, where, and why AI is prohibited, allowed, or required.",
+    "rationale": "Sorting the five sentences: BENEFIT 0, RISK 0, PROCEDURE 5. (1) No Institute-wide requirements for AI policies is procedural. (2) Every class should post a clear policy is procedural. (3) Instructors use an easy format to say what is permitted is procedural. (4) Policies should include a rationale is procedural. (5) Students should be sure when AI is prohibited, allowed, or required is procedural and neutral, because it names prohibition, permission and requirement equally. Almost everything is procedure, with no benefit or risk framing, so the label is balanced."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The policy text only discusses requirements for communicating when AI use is prohibited, allowed, or required, and never describes AI as a partner, collaborator, coach, tutor, or assistant."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The document discusses instructors setting AI use policies but never mentions disclosing, citing, or attributing AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+    "reason": "No institutional default; each instructor sets the class policy, matching instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Instructors use an easily understandable format to communicate what is and is not permitted",
+    "reason": "The text is procedural and neutral, with no benefit or risk emphasis. Balanced covers procedural text."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is not described with any partner word. No collaboration framing."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No rule on students disclosing, citing or attributing AI use. The text only requires that a policy be posted."
+   }
+  },
+  "adjudicator": {}
+ }
+}

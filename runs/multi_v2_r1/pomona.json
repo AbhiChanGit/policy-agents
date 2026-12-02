@@ -1,0 +1,162 @@
+{
+ "id": "pomona",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "students must read the course syllabus carefully and discuss allowed uses with their instructor.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Courses in this tier do not allow the use of any AI.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "a collaborating lab partner",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "they should be credited in the same way that you would share authorship.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.44,
+   "input_tokens": 1690,
+   "output_tokens": 285,
+   "cost_usd": 0.0063807000000000004,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.89,
+   "input_tokens": 1832,
+   "output_tokens": 247,
+   "cost_usd": 0.0065063,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.87,
+   "input_tokens": 2000,
+   "output_tokens": 581,
+   "cost_usd": 0.009578399999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 4.64,
+   "input_tokens": 1656,
+   "output_tokens": 314,
+   "cost_usd": 0.0068623,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.45,
+   "input_tokens": 1836,
+   "output_tokens": 177,
+   "cost_usd": 0.0056234,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.67,
+   "input_tokens": 2715,
+   "output_tokens": 717,
+   "cost_usd": 0.0114311,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Courses in this tier do not allow the use of any AI.",
+    "students must read the course syllabus carefully and discuss allowed uses with their instructor.",
+    "Students can freely use generative AI tools and do not need to credit their use.",
+    "openly allow students to use generative AI tools in their learning"
+   ],
+   "tone": [
+    "openly allow students to use generative AI tools in their learning"
+   ],
+   "ai_collaboration": [
+    "a collaborating lab partner"
+   ],
+   "disclosure": [
+    "they should be credited in the same way that you would share authorship.",
+    "Students can freely use generative AI tools and do not need to credit their use."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "students must read the course syllabus carefully and discuss allowed uses with their instructor.",
+    "rationale": "The department sets up tiers ranging from no AI to free use without a default, so each course's instructor decides which tier applies."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Courses in this tier do not allow the use of any AI.",
+    "rationale": "Sorting: BENEFIT = \"Students can freely use generative AI tools and do not need to credit their use\", \"openly allow students to use generative AI tools in their learning\", \"a collaborating lab partner\" (3). RISK = \"do not allow the use of any AI\", \"violation of our Departmental Academic Honor Policy\" (2). PROCEDURE = pilot notice, read syllabus and discuss with instructor, credit like shared authorship (3). Counts: benefit 3, risk 2, procedure 3. The difference is 1, so neither side outnumbers the other by 2. This is a tier system that covers the range from full prohibition to open use. Neither end is the main message, so the tone is balanced. The quote shows the restrictive tier, which is one of the two equally weighted sides."
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "a collaborating lab partner",
+    "rationale": "The policy describes AI as \"a collaborating lab partner\" in a tier that allows its use, and says it should be credited as shared authorship, which frames AI approvingly as a partner."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "they should be credited in the same way that you would share authorship.",
+    "rationale": "The department uses a tier system where credit requirements vary by tier (one tier requires crediting AI, another says no credit needed), and instructors choose the tier, so disclosure is not a general rule."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "students must read the course syllabus carefully and discuss allowed uses with their instructor.",
+    "reason": "Tiered system with no single default; each instructor picks the tier, so instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Courses in this tier do not allow the use of any AI.",
+    "reason": "Tiers range from full prohibition to free use, giving similar weight to both sides in a procedural framework, so balanced."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "a collaborating lab partner",
+    "reason": "AI is described with a partner word, in a tier that allows use and credits it like shared authorship, so yes."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "they should be credited in the same way that you would share authorship.",
+    "reason": "Crediting applies only in some tiers, and another tier says no credit is needed. It is not a general rule, so instructor_sets."
+   }
+  },
+  "adjudicator": {}
+ }
+}

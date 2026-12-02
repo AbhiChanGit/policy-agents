@@ -1,0 +1,68 @@
+{
+ "id": "vt",
+ "pipeline": "single",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Appropriate and inappropriate uses of generative AI vary from course to course.",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "TLOS recommends a measured approach.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.03,
+   "input_tokens": 2547,
+   "output_tokens": 252,
+   "cost_usd": 0.0027785,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Appropriate and inappropriate uses of generative AI vary from course to course."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "TLOS recommends a measured approach.",
+    "benefit_count": 1,
+    "risk_count": 1,
+    "procedure_count": 3,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  }
+ }
+}

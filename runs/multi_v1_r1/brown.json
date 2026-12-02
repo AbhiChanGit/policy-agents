@@ -1,0 +1,157 @@
+{
+ "id": "brown",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "proceed thoughtfully and prudently",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.79,
+   "input_tokens": 1657,
+   "output_tokens": 257,
+   "cost_usd": 0.0059687,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 4.38,
+   "input_tokens": 1804,
+   "output_tokens": 171,
+   "cost_usd": 0.0056343,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.4,
+   "input_tokens": 1617,
+   "output_tokens": 177,
+   "cost_usd": 0.0054299,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 4.0,
+   "input_tokens": 1623,
+   "output_tokens": 141,
+   "cost_usd": 0.0050003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 4.08,
+   "input_tokens": 1589,
+   "output_tokens": 141,
+   "cost_usd": 0.0049852,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 3.89,
+   "input_tokens": 2663,
+   "output_tokens": 353,
+   "cost_usd": 0.0083982,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+    "Some examples show how to make it very clear that AI is not appropriate at all for this class.",
+    "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front."
+   ],
+   "tone": [
+    "We cannot sit and wait for this to happen to us.",
+    "proceed thoughtfully and prudently"
+   ],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+    "rationale": "Brown sets no default for student genAI use and leaves the policy to each faculty member, who should state expectations clearly up front."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "proceed thoughtfully and prudently",
+    "rationale": "The policy is largely procedural, stressing faculty agency and clear expectations, and it pairs a call to act (\"We cannot sit and wait\") with a call for prudence, so neither benefits nor risks dominate."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document discusses AI policy and expectations only, with no partner words (collaborator, tutor, assistant, etc.) describing AI approvingly."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The text says faculty set their own policies and expectations should be clear up front, but it never mentions students disclosing, citing or attributing AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "the faculty have full agency to establish their policy.",
+    "reason": "No default is set; each faculty member decides, matching instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "proceed thoughtfully and prudently",
+    "reason": "Procedural text with both a call to act and a call for prudence; neither benefits nor risks dominate."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No partner words describing AI approvingly appear in the text."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No mention of students disclosing, citing or attributing AI use."
+   }
+  },
+  "adjudicator": {}
+ }
+}

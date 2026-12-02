@@ -1,0 +1,161 @@
+{
+ "id": "harvard",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "The default is that such use is disallowed unless otherwise stated.",
+   "source": "critic",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Harvard supports responsible experimentation with generative AI tools",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "Any such use must be appropriately acknowledged and cited.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.12,
+   "input_tokens": 1742,
+   "output_tokens": 186,
+   "cost_usd": 0.0055948000000000005,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.41,
+   "input_tokens": 2031,
+   "output_tokens": 574,
+   "cost_usd": 0.0095037,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.21,
+   "input_tokens": 1642,
+   "output_tokens": 148,
+   "cost_usd": 0.005204800000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 2.91,
+   "input_tokens": 1793,
+   "output_tokens": 170,
+   "cost_usd": 0.0054399,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.83,
+   "input_tokens": 2745,
+   "output_tokens": 792,
+   "cost_usd": 0.0123011,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "stance",
+   "wall_s": 2.95,
+   "input_tokens": 2224,
+   "output_tokens": 171,
+   "cost_usd": 0.0076887,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "All faculty are required to inform students of the policies governing generative AI use in class.",
+    "rationale": "The document requires each instructor to set and communicate their own genAI policy, with sample statements ranging from forbidding to encouraging use, so the decision is left to individual instructors rather than set as a single default."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Harvard supports responsible experimentation with generative AI tools",
+    "rationale": "[code rule from counts b2 r2 p4 main=neither] 1 faculty must inform students: procedure. 2 articulate policy clearly: procedure. 3 student responsibility to conform: procedure. 4 forbid ChatGPT/AI tools: risk. 5 default disallowed unless stated: risk. 6 course encourages exploring GAI: benefit. 7 must acknowledge and cite: procedure. 8 Harvard supports responsible experimentation: benefit. Benefit and risk are tied 2-2, and the document is mostly procedural, so it is even overall.",
+    "benefit_count": 2,
+    "risk_count": 2,
+    "procedure_count": 4,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document treats AI only as tools to be permitted, forbidden, explored, or cited, and uses no partner words such as collaborator, tutor, coach, or assistant."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "Any such use must be appropriately acknowledged and cited.",
+    "rationale": "The acknowledgment and citation requirement appears only in a sample course statement (\"This course encourages...\"), while faculty set their own policies, so it is not a general rule."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "disagree",
+    "suggested_label": "prohibited_by_default",
+    "quote": "The default is that such use is disallowed unless otherwise stated.",
+    "reason": "Tie-break rule: when both a default and an instructor override exist, code the default. The text states an explicit default of disallowed unless the instructor says otherwise. The coder's quote only says faculty must communicate their policy, which does not support instructor_decides over the stated default."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "balanced",
+    "quote": "Harvard supports responsible experimentation with generative AI tools",
+    "reason": "The document gives similar weight to prohibition (forbid, default disallowed) and encouragement (explore, support experimentation), plus procedural duties. Balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "no",
+    "quote": "",
+    "reason": "No partner word (partner, collaborator, coach, tutor, etc.) is used. AI is described only as a tool."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "instructor_sets",
+    "quote": "Any such use must be appropriately acknowledged and cited.",
+    "reason": "This sentence is part of a sample course statement ('This course encourages...'), so it describes one course's option rather than a general institutional rule. That makes it instructor_sets."
+   }
+  },
+  "adjudicator": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "The default is that such use is disallowed unless otherwise stated.",
+    "rationale": "The critic's argument won: the document states an explicit default of disallowed unless otherwise stated, and the tie-break says to code the default rather than the instructor override."
+   }
+  }
+ }
+}

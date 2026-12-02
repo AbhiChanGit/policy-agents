@@ -1,0 +1,161 @@
+{
+ "id": "dartmouth",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "Dartmouth assumes the general rule that GenAI tools are disallowed by default in courses",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Dartmouth recognizes emergent Generative Artificial Intelligence technologies as powerful tools for learning.",
+   "source": "coder_upheld",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "Use of GenAI tools require acknowledgement for academic integrity.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 2.78,
+   "input_tokens": 1749,
+   "output_tokens": 186,
+   "cost_usd": 0.0056228,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.53,
+   "input_tokens": 2038,
+   "output_tokens": 635,
+   "cost_usd": 0.0101417,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.62,
+   "input_tokens": 1649,
+   "output_tokens": 136,
+   "cost_usd": 0.005112800000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 2.72,
+   "input_tokens": 1800,
+   "output_tokens": 159,
+   "cost_usd": 0.0053579,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 7.58,
+   "input_tokens": 2777,
+   "output_tokens": 522,
+   "cost_usd": 0.0097291,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "tone",
+   "wall_s": 6.83,
+   "input_tokens": 2530,
+   "output_tokens": 800,
+   "cost_usd": 0.015284600000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "Dartmouth assumes the general rule that GenAI tools are disallowed by default in courses",
+    "rationale": "The policy sets a default of disallowing GenAI for submitted coursework unless an instructor expressly permits it, and under the tie-break the default is coded over the instructor override."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Dartmouth recognizes emergent Generative Artificial Intelligence technologies as powerful tools for learning.",
+    "rationale": "[code rule from counts b2 r2 p3 main=neither] 1. Students may not use GenAI unless permitted: risk (prohibition). 2. Instructors have authority to decide: procedure. 3. Disallowed by default: risk (prohibition). 4. Instructors encouraged to define course policies: procedure. 5. Acknowledgement required for academic integrity: procedure (disclosure). 6. Powerful tools for learning: benefit. 7. Encourages and supports faculty exploring innovative methods: benefit.",
+    "benefit_count": 2,
+    "risk_count": 2,
+    "procedure_count": 3,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document frames GenAI only as \"powerful tools for learning\" that are restricted by default, with no partner/collaborator-type wording."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "Use of GenAI tools require acknowledgement for academic integrity.",
+    "rationale": "The university-wide guideline states as a general rule that GenAI use requires acknowledgement, not only as an instructor option or sample text."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Dartmouth assumes the general rule that GenAI tools are disallowed by default in courses",
+    "reason": "Explicit institutional default of prohibition with instructor override; tie-break codes the default."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "cautious",
+    "quote": "Students may not use GenAI tools for submitted coursework unless expressly permitted.",
+    "reason": "Text is dominated by restrictions (disallowed by default, acknowledgement required, instructor authority). The only benefit statement is a single sentence, so benefits and risks are not of genuinely similar weight; risk/restriction framing dominates."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "no",
+    "quote": "Dartmouth recognizes emergent Generative Artificial Intelligence technologies as powerful tools for learning.",
+    "reason": "AI is described only as a tool; no partner word such as partner, collaborator, coach or tutor appears."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Use of GenAI tools require acknowledgement for academic integrity.",
+    "reason": "A general rule that use of GenAI must be acknowledged, so disclosure is required."
+   }
+  },
+  "adjudicator": {
+   "tone": {
+    "label": "balanced",
+    "quote": "Dartmouth recognizes emergent Generative Artificial Intelligence technologies as powerful tools for learning.",
+    "rationale": "The coder's argument wins. Counts are benefit 2, risk 2 and procedure 3, so there is no 2-point lead, and main_message \"neither\" gives balanced. The critic counts procedural sentences (instructor authority, acknowledgement) as restrictions, which the rule does not support."
+   }
+  }
+ }
+}

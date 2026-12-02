@@ -1,0 +1,63 @@
+{
+ "id": "cornell",
+ "pipeline": "single",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "use of GAI on assignments by students is only allowed when expressly permitted by the faculty member",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "While these tools have the opportunity to customize the learning experience",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "We recommend using GAI in advanced courses as a tutor or helper in programming, but not as the sole creator of code.",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "instructors can choose to prohibit, to allow with attribution, or to encourage GAI use",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 5.02,
+   "input_tokens": 2351,
+   "output_tokens": 549,
+   "cost_usd": 0.0057288999999999994,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "use of GAI on assignments by students is only allowed when expressly permitted by the faculty member"
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "While these tools have the opportunity to customize the learning experience"
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "We recommend using GAI in advanced courses as a tutor or helper in programming, but not as the sole creator of code."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "instructors can choose to prohibit, to allow with attribution, or to encourage GAI use"
+   }
+  }
+ }
+}

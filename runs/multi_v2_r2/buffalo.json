@@ -1,0 +1,164 @@
+{
+ "id": "buffalo",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "the use of Generative AI tools in a supporting role; e.g., editing for grammar",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Generative AI is not a substitute for careful, thoughtful, well-reasoned thought",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "such content must be clearly identified",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 6.33,
+   "input_tokens": 1727,
+   "output_tokens": 655,
+   "cost_usd": 0.0067265,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 4.1,
+   "input_tokens": 1861,
+   "output_tokens": 307,
+   "cost_usd": 0.007222299999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 6.23,
+   "input_tokens": 2125,
+   "output_tokens": 588,
+   "cost_usd": 0.010148399999999998,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.9,
+   "input_tokens": 1735,
+   "output_tokens": 164,
+   "cost_usd": 0.0018173,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 4.71,
+   "input_tokens": 1841,
+   "output_tokens": 350,
+   "cost_usd": 0.0036879,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 5.3,
+   "input_tokens": 2743,
+   "output_tokens": 575,
+   "cost_usd": 0.0060281,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Generative AI tools can help students communicate in an unfamiliar language",
+    "the use of Generative AI tools in a supporting role; e.g., editing for grammar",
+    "Generative AI is not a substitute for careful, thoughtful, well-reasoned thought"
+   ],
+   "tone": [
+    "Generative AI tools can help students communicate in an unfamiliar language",
+    "Generative AI is not a substitute for careful, thoughtful, well-reasoned thought",
+    "its output can be incorrect, misleading, or otherwise harmful",
+    "the use of Generative AI tools in a supporting role; e.g., editing for grammar"
+   ],
+   "ai_collaboration": [
+    "Generative AI tools can help students communicate in an unfamiliar language",
+    "the use of Generative AI tools in a supporting role; e.g., editing for grammar"
+   ],
+   "disclosure": [
+    "such content must be clearly identified"
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "the use of Generative AI tools in a supporting role; e.g., editing for grammar",
+    "rationale": "The policy allows GenAI by default in a supporting role (e.g., grammar editing or language help) while requiring authors to own the content and clearly identify AI-generated material, and it neither bans use nor defers to instructors nor actively encourages it."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative AI is not a substitute for careful, thoughtful, well-reasoned thought",
+    "rationale": "Sorted sentences. BENEFIT: (1) AI can help students communicate in an unfamiliar language; (2) supporting-role use such as editing for grammar. RISK: (1) AI is not a substitute for careful thought; (2) output can be incorrect, misleading, or harmful. PROCEDURE: author responsibility for content, clear identification of AI content, author ownership of published material, and the scope note. Counts: benefit 2, risk 2, procedure 3. The counts are equal, so neither side leads by 2 or more. The text is not mainly a prohibition or an endorsement. Most of it sets accountability and disclosure rules, which are neutral. Label: balanced. The quote is a representative sentence, since it states the limit on AI use that sits alongside the permitted supporting uses."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The policy frames generative AI as a tool (helping with language, supporting role like grammar editing) and a risk, without using partner words like collaborator, partner, or coach; \"supporting role\" is tool use, not collaboration."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "such content must be clearly identified",
+    "rationale": "The department policy states as a general rule for scholarly work that generative AI content must be clearly identified, which is a disclosure requirement and not sample text or an optional tier."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "the use of Generative AI tools in a supporting role; e.g., editing for grammar",
+    "reason": "Supporting-role use is allowed by default with limits (ownership, responsibility), so permitted_with_conditions fits."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Generative AI is not a substitute for careful, thoughtful, well-reasoned thought",
+    "reason": "Benefits (communicating in an unfamiliar language, supporting role) and risks (incorrect, misleading, harmful output) carry similar weight, so balanced."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No partner word is used. AI is described only as a tool in a supporting role, so no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "such content must be clearly identified",
+    "reason": "This is a general rule that AI-generated content must be identified, so it counts as required."
+   }
+  },
+  "adjudicator": {}
+ }
+}

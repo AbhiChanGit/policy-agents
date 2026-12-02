@@ -1,0 +1,63 @@
+{
+ "id": "purdue",
+ "pipeline": "single",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "These guidelines encouraged instructors to clarify their stance on AI usage within their syllabi and throughout the semester.",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "AI solutions have potential to increase productivity and allow the University to create new value for the world.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.57,
+   "input_tokens": 2350,
+   "output_tokens": 244,
+   "cost_usd": 0.0062356,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "These guidelines encouraged instructors to clarify their stance on AI usage within their syllabi and throughout the semester."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "AI solutions have potential to increase productivity and allow the University to create new value for the world."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  }
+ }
+}

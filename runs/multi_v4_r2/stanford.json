@@ -1,0 +1,176 @@
+{
+ "id": "stanford",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "The purpose of this guidance is not to prohibit the use of Generative AI, but to provide a framework for its",
+   "source": "coder_upheld",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "If the use of a human tutor is permitted for a given task, then it is likely that the use of generative AI",
+   "source": "critic",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "However, students must document and disclose any other uses of AI related to coursework.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 2.56,
+   "input_tokens": 1753,
+   "output_tokens": 181,
+   "cost_usd": 0.0055888,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 6.29,
+   "input_tokens": 2042,
+   "output_tokens": 741,
+   "cost_usd": 0.0112177,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 4.52,
+   "input_tokens": 1653,
+   "output_tokens": 461,
+   "cost_usd": 0.008378799999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 2.33,
+   "input_tokens": 1804,
+   "output_tokens": 155,
+   "cost_usd": 0.0053339,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 7.39,
+   "input_tokens": 2804,
+   "output_tokens": 889,
+   "cost_usd": 0.013507100000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "tone",
+   "wall_s": 4.35,
+   "input_tokens": 2563,
+   "output_tokens": 435,
+   "cost_usd": 0.011766599999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "ai_collaboration",
+   "wall_s": 2.47,
+   "input_tokens": 2124,
+   "output_tokens": 188,
+   "cost_usd": 0.010372000000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+    "rationale": "The default allows AI use for practice and preparation but bars using it to create deliverables and requires disclosure, with instructors able to override, so the default is permitted with conditions."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "The purpose of this guidance is not to prohibit the use of Generative AI, but to provide a framework for its",
+    "rationale": "[code rule from counts b3 r1 p3 main=neither] 1 practice/prepare use allowed: benefit. 2 no AI for deliverables: risk. 3 instructors decide: procedure. 4 document and disclose: procedure. 5 purpose not to prohibit, framework: benefit. 6 human tutor analogy suggests AI likely ok: benefit. 7 students responsible for knowing course policies: procedure. Benefit 3, risk 1, procedure 3. The rule gives positive (lead of 2), but the document pairs permission with a firm ban on deliverables and heavy process, so I read it as balanced.",
+    "benefit_count": 3,
+    "risk_count": 1,
+    "procedure_count": 3,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "If the use of a human tutor is permitted for a given task, then it is likely that the use of generative AI",
+    "rationale": "The policy likens generative AI to a human tutor and treats it as similarly permissible, which approvingly uses a partner word (tutor), though the framing is borderline since the rest of the text treats AI mainly as a tool."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "However, students must document and disclose any other uses of AI related to coursework.",
+    "rationale": "The university-level policy states as a general rule that students must document and disclose AI uses related to coursework, not as a sample text or option."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+    "reason": "A default permission (practice and prep) is paired with a limit (no deliverables), so this is permitted_with_conditions. The instructor override is secondary under the tie-break."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "balanced",
+    "quote": "Students may not use AI tools to create deliverables (e.g., assignments, projects, presentations, essays, reports)",
+    "reason": "The text gives permissions and prohibitions similar weight and reads as procedural. The sentence 'not to prohibit' is only a framing statement, and benefits do not dominate, so it is balanced rather than positive."
+   },
+   "ai_collaboration": {
+    "verdict": "disagree",
+    "suggested_label": "no",
+    "quote": "If the use of a human tutor is permitted for a given task, then it is likely that the use of generative AI",
+    "reason": "'Tutor' refers to a human and is used as a permissibility analogy. AI is not described as a tutor, partner or coach, so AI appears only as a tool, which means no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "However, students must document and disclose any other uses of AI related to coursework.",
+    "reason": "This is a general rule that students must disclose, so it is required."
+   }
+  },
+  "adjudicator": {
+   "tone": {
+    "label": "positive",
+    "quote": "The purpose of this guidance is not to prohibit the use of Generative AI, but to provide a framework for its",
+    "rationale": "The coder's argument wins: its counts (benefit 3, risk 1, procedure 3) are reasonable, and the rule says benefit leading risk by 2 gives positive. The critic's balanced label depends on main_message, which only applies when the lead is under 2."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "If the use of a human tutor is permitted for a given task, then it is likely that the use of generative AI",
+    "rationale": "The critic's argument wins: \"tutor\" here names a human used in a permissibility analogy, and the policy never calls AI a tutor, partner or collaborator, so AI is framed only as a tool."
+   }
+  }
+ }
+}

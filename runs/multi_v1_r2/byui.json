@@ -1,0 +1,164 @@
+{
+ "id": "byui",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "Approach the use of generative AI tools with the same collaborative spirit as pair programming,",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "A statement indicating that AI was used to aid in its production is required in all works.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 4.2,
+   "input_tokens": 1694,
+   "output_tokens": 420,
+   "cost_usd": 0.004373200000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.21,
+   "input_tokens": 1817,
+   "output_tokens": 198,
+   "cost_usd": 0.0021655,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.1,
+   "input_tokens": 1713,
+   "output_tokens": 185,
+   "cost_usd": 0.0020251,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.13,
+   "input_tokens": 1737,
+   "output_tokens": 165,
+   "cost_usd": 0.0056963000000000005,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.15,
+   "input_tokens": 1658,
+   "output_tokens": 157,
+   "cost_usd": 0.0017396,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.26,
+   "input_tokens": 2775,
+   "output_tokens": 461,
+   "cost_usd": 0.0099262,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "Use generative AI tools for code completion, debugging, and optimization to enhance performance and efficiency."
+   ],
+   "tone": [
+    "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "Use generative AI tools for code completion, debugging, and optimization to enhance performance and efficiency.",
+    "Treat generative AI as a supplementary learning resource,"
+   ],
+   "ai_collaboration": [
+    "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "Approach the use of generative AI tools with the same collaborative spirit as pair programming,",
+    "Treat generative AI as a supplementary learning resource,"
+   ],
+   "disclosure": [
+    "A statement indicating that AI was used to aid in its production is required in all works.",
+    "students should indicate what and where these portions are in the work."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "rationale": "The policy explicitly encourages students to explore and use generative AI for coding, debugging, and optimization, requiring only a disclosure statement, so the stance is encouragement rather than mere conditional permission."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "rationale": "The policy mainly encourages exploring and using generative AI for coding, debugging and learning, with only a disclosure requirement as a caveat and no emphasis on risks."
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "Approach the use of generative AI tools with the same collaborative spirit as pair programming,",
+    "rationale": "The policy approvingly frames generative AI use as akin to pair programming with a collaborative spirit, which is a partner-style framing."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "A statement indicating that AI was used to aid in its production is required in all works.",
+    "rationale": "The policy states as a general rule that all works must include a statement that AI was used, so disclosure is required rather than left to the instructor."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "encouraged",
+    "quote": "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "reason": "The policy explicitly urges students to explore and use genAI, which fits the encouraged definition."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "positive",
+    "quote": "Use generative AI tools for code completion, debugging, and optimization to enhance performance and efficiency.",
+    "reason": "Benefits dominate and no risks are emphasized; the only caveat is the disclosure requirement."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "yes",
+    "quote": "Approach the use of generative AI tools with the same collaborative spirit as pair programming,",
+    "reason": "Pair programming is a listed partner term and is described approvingly."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "required",
+    "quote": "A statement indicating that AI was used to aid in its production is required in all works.",
+    "reason": "This is a general rule requiring disclosure in all works."
+   }
+  },
+  "adjudicator": {}
+ }
+}

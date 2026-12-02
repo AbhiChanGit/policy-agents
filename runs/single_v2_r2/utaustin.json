@@ -1,0 +1,63 @@
+{
+ "id": "utaustin",
+ "pipeline": "single",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Faculty and instructors at UT have the ability to determine what ‘completion’ of student academic work entails",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "cautious",
+   "quote": "ChatGPT or similar AI Tools must not be used to generate output that would be considered non-public.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.28,
+   "input_tokens": 2294,
+   "output_tokens": 244,
+   "cost_usd": 0.0026732,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Faculty and instructors at UT have the ability to determine what ‘completion’ of student academic work entails"
+   },
+   "tone": {
+    "label": "cautious",
+    "quote": "ChatGPT or similar AI Tools must not be used to generate output that would be considered non-public."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  }
+ }
+}

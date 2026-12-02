@@ -1,0 +1,174 @@
+{
+ "id": "osu",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "Students should use GenAI tools for coursework only with the explicit permission of each instructor",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "cautious",
+   "quote": "Because we know AI is not always reliable, users should take time to verify results.",
+   "source": "critic",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.33,
+   "input_tokens": 1672,
+   "output_tokens": 274,
+   "cost_usd": 0.0061987,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.45,
+   "input_tokens": 1751,
+   "output_tokens": 160,
+   "cost_usd": 0.005312300000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.34,
+   "input_tokens": 2049,
+   "output_tokens": 393,
+   "cost_usd": 0.0078944,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.78,
+   "input_tokens": 1638,
+   "output_tokens": 150,
+   "cost_usd": 0.0051503,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.71,
+   "input_tokens": 1808,
+   "output_tokens": 161,
+   "cost_usd": 0.005351400000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.04,
+   "input_tokens": 2682,
+   "output_tokens": 690,
+   "cost_usd": 0.0110291,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "tone",
+   "wall_s": 5.31,
+   "input_tokens": 2637,
+   "output_tokens": 451,
+   "cost_usd": 0.0122226,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Students should use GenAI tools for coursework only with the explicit permission of each instructor"
+   ],
+   "tone": [
+    "Generative AI can enhance learning, creativity, and research—but only when used thoughtfully.",
+    "Because we know AI is not always reliable, users should take time to verify results.",
+    "Am I using this GenAI tool to support my own learning, or to bypass the learning process?"
+   ],
+   "ai_collaboration": [],
+   "disclosure": [
+    "Would I be comfortable explaining how I used AI in this assignment to my instructor or classmates?"
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "Students should use GenAI tools for coursework only with the explicit permission of each instructor",
+    "rationale": "The default is that GenAI use in coursework is not allowed unless an instructor explicitly permits it."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative AI can enhance learning, creativity, and research—but only when used thoughtfully.",
+    "rationale": "Sorting the five sentences. BENEFIT: \"Generative AI can enhance learning, creativity, and research...\" (1). RISK: the permission requirement (restriction), \"bypass the learning process\" question, and the reliability/verify sentence (3). PROCEDURE: the \"comfortable explaining how I used AI\" disclosure question (1). The \"but only when used thoughtfully\" clause is a caveat attached to the benefit. Counts: benefit 1, risk 3, procedure 1. Risk outnumbers benefit by 2, which meets the rule for cautious. The text is mostly reflective prompts and the permission requirement, with the single benefit sentence heavily qualified. Dominant framing: use is conditional on instructor permission, integrity, and verification, so the main message is restrictive and warning-oriented."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document frames GenAI only as a tool to be used responsibly, with permission, and verified for reliability, and it uses no partner words such as collaborator, tutor or assistant."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The only evidence is a reflective self-check question about being comfortable explaining AI use, which is not a rule that students must disclose, cite or attribute AI use, and no other sentence mentions disclosure."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students should use GenAI tools for coursework only with the explicit permission of each instructor",
+    "reason": "Default is no use unless the instructor explicitly permits, which matches prohibited_by_default."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "cautious",
+    "quote": "Because we know AI is not always reliable, users should take time to verify results.",
+    "reason": "Only one sentence states a benefit, and it is qualified by 'only when used thoughtfully'. The rest is permission-only use, reliability warnings and a question about bypassing learning, so risks dominate. Balanced needs genuinely similar weight, and mentioning both sides once is not enough."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "no",
+    "quote": "",
+    "reason": "AI is described only as a tool and a risk. No partner word appears."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The 'comfortable explaining how I used AI' line is a self-reflection prompt, not a general rule that students must disclose or cite."
+   }
+  },
+  "adjudicator": {
+   "tone": {
+    "label": "cautious",
+    "quote": "Because we know AI is not always reliable, users should take time to verify results.",
+    "rationale": "The critic's argument won: counts are benefit 1, risk 3 (permission restriction, bypassing learning, reliability), and procedure 1. Risk outnumbers benefit by 2, which meets the cautious rule, and the single benefit sentence is qualified by \"only when used thoughtfully\"."
+   }
+  }
+ }
+}

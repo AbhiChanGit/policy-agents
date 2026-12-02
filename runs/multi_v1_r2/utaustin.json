@@ -1,0 +1,159 @@
+{
+ "id": "utaustin",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Faculty and instructors at UT have the ability to determine what ‘completion’ of student academic work entails",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "cautious",
+   "quote": "ChatGPT or similar AI Tools must not be used to generate output that would be considered non-public.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.96,
+   "input_tokens": 1685,
+   "output_tokens": 305,
+   "cost_usd": 0.0032223,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.57,
+   "input_tokens": 1815,
+   "output_tokens": 195,
+   "cost_usd": 0.0021353,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.4,
+   "input_tokens": 1714,
+   "output_tokens": 194,
+   "cost_usd": 0.0021152,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.23,
+   "input_tokens": 1651,
+   "output_tokens": 144,
+   "cost_usd": 0.0016089000000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.04,
+   "input_tokens": 1617,
+   "output_tokens": 151,
+   "cost_usd": 0.0016755000000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.44,
+   "input_tokens": 2745,
+   "output_tokens": 435,
+   "cost_usd": 0.0095462,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Faculty and instructors at UT have the ability to determine what ‘completion’ of student academic work entails",
+    "may be considered a case of academic dishonesty by the university",
+    "It is strongly recommended that you outline any individual expectations for assignments completion"
+   ],
+   "tone": [
+    "may be considered a case of academic dishonesty by the university",
+    "ChatGPT or similar AI Tools must not be used to generate output that would be considered non-public.",
+    "Generative AI tools cannot be used to directly assess the quality of student work",
+    "involving humans in the loop to ensure that educational values and principles are prioritized"
+   ],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Faculty and instructors at UT have the ability to determine what ‘completion’ of student academic work entails",
+    "rationale": "The policy sets no default for student genAI use and instead leaves it to each instructor to define acceptable completion of work and to state expectations, with unauthorized use possibly treated as academic dishonesty."
+   },
+   "tone": {
+    "label": "cautious",
+    "quote": "ChatGPT or similar AI Tools must not be used to generate output that would be considered non-public.",
+    "rationale": "The policy focuses on restrictions, academic dishonesty, confidentiality and limits on AI use (e.g., not assessing student work), with no benefits or opportunities stated, so risks and limits dominate."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document treats AI only as a tool to be restricted or as a risk, with no approving partner words such as collaborator, partner, coach, tutor or assistant."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The policy text discusses instructor discretion over assignment completion, academic dishonesty, and non-public data, but never states that students must disclose, cite or attribute AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Faculty and instructors at UT have the ability to determine what ‘completion’ of student academic work entails",
+    "reason": "No default is set; each instructor determines expectations, consistent with instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "ChatGPT or similar AI Tools must not be used to generate output that would be considered non-public.",
+    "reason": "The text is dominated by restrictions and risks (academic dishonesty, confidentiality, no assessment by AI); the only mildly positive note about human-in-the-loop does not outweigh them."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No approving partner words appear; AI is treated as a tool or risk."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No general rule requiring students to disclose, cite or attribute AI use appears in the text."
+   }
+  },
+  "adjudicator": {}
+ }
+}

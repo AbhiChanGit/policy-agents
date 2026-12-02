@@ -1,0 +1,63 @@
+{
+ "id": "harvard",
+ "pipeline": "single",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "The default is that such use is disallowed unless otherwise stated.",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Harvard supports responsible experimentation with generative AI tools",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "Any such use must be appropriately acknowledged and cited.",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.31,
+   "input_tokens": 2072,
+   "output_tokens": 238,
+   "cost_usd": 0.0025910000000000004,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "The default is that such use is disallowed unless otherwise stated."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Harvard supports responsible experimentation with generative AI tools"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "Any such use must be appropriately acknowledged and cited."
+   }
+  }
+ }
+}

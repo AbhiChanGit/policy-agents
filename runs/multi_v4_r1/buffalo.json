@@ -1,0 +1,161 @@
+{
+ "id": "buffalo",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "such content must be clearly identified",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "CSE holds the author or authors of a scholarly work to be responsible for its content",
+   "source": "coder_upheld",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "such content must be clearly identified",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.77,
+   "input_tokens": 1740,
+   "output_tokens": 183,
+   "cost_usd": 0.005556800000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 7.28,
+   "input_tokens": 2029,
+   "output_tokens": 762,
+   "cost_usd": 0.011375699999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.55,
+   "input_tokens": 1640,
+   "output_tokens": 166,
+   "cost_usd": 0.0053768,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 4.27,
+   "input_tokens": 1791,
+   "output_tokens": 275,
+   "cost_usd": 0.0064819000000000005,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 7.26,
+   "input_tokens": 2721,
+   "output_tokens": 794,
+   "cost_usd": 0.0122251,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "tone",
+   "wall_s": 5.88,
+   "input_tokens": 2534,
+   "output_tokens": 510,
+   "cost_usd": 0.012400600000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "such content must be clearly identified",
+    "rationale": "The policy allows genAI use by default (e.g., in a supporting role like grammar editing or language help) provided it is clearly identified and authors take responsibility, with no prohibition or instructor handoff or explicit encouragement."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "CSE holds the author or authors of a scholarly work to be responsible for its content",
+    "rationale": "[code rule from counts b2 r2 p4 main=neither] 1 language help: benefit. 2 not a substitute for thought: risk. 3 output can be incorrect/harmful: risk. 4 authors responsible for content: procedure. 5 content must be clearly identified: procedure (disclosure). 6 supporting role such as grammar editing: benefit (permitted use). 7 authors take ownership: procedure. 8 scope note (covers theses/scholarly work, no course permission): procedure. Benefit and risk tie at 2 each and the document is mostly about responsibility and disclosure, so main message is neither.",
+    "benefit_count": 2,
+    "risk_count": 2,
+    "procedure_count": 4,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The policy frames generative AI as a tool, with limited support uses and risks, and uses no partner word such as collaborator, partner, coach or tutor. \"Supporting role\" for grammar editing is tool use, not collaboration."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "such content must be clearly identified",
+    "rationale": "The department policy states as a general rule for scholarly work that generative AI content must be clearly identified, which is a disclosure requirement not tied to instructor choice or sample text."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "the use of Generative AI tools in a supporting role; e.g., editing for grammar",
+    "reason": "Some use is allowed by default (supporting role, help with unfamiliar language) with conditions of identification and author responsibility."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "cautious",
+    "quote": "its output can be incorrect, misleading, or otherwise harmful",
+    "reason": "Risks dominate: not a substitute for thought, output can be harmful, authors responsible and must take ownership. Only one benefit is mentioned (language help), so weight is not genuinely similar. The coder's quote is about responsibility and does not show balance."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as a tool in a supporting role, with no partner word used approvingly."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "such content must be clearly identified",
+    "reason": "This is a general rule that AI-generated content in scholarly work must be identified, so it is required."
+   }
+  },
+  "adjudicator": {
+   "tone": {
+    "label": "balanced",
+    "quote": "CSE holds the author or authors of a scholarly work to be responsible for its content",
+    "rationale": "The coder's argument wins: benefit and risk tie at 2 each, and the responsibility, ownership and disclosure sentences are procedural rather than warnings, so main_message is neither and the rule gives balanced."
+   }
+  }
+ }
+}

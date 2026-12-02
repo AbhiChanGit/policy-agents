@@ -1,0 +1,158 @@
+{
+ "id": "osu",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "Students should use GenAI tools for coursework only with the explicit permission of each instructor",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Generative AI can enhance learning, creativity, and research—but only when used thoughtfully.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.18,
+   "input_tokens": 1672,
+   "output_tokens": 274,
+   "cost_usd": 0.0061987,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.04,
+   "input_tokens": 1751,
+   "output_tokens": 170,
+   "cost_usd": 0.0054123,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.15,
+   "input_tokens": 1684,
+   "output_tokens": 186,
+   "cost_usd": 0.0057879,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.95,
+   "input_tokens": 1638,
+   "output_tokens": 151,
+   "cost_usd": 0.0051603000000000005,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.35,
+   "input_tokens": 1626,
+   "output_tokens": 173,
+   "cost_usd": 0.0054532,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 3.89,
+   "input_tokens": 2728,
+   "output_tokens": 418,
+   "cost_usd": 0.0093082,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Students should use GenAI tools for coursework only with the explicit permission of each instructor"
+   ],
+   "tone": [
+    "Generative AI can enhance learning, creativity, and research—but only when used thoughtfully.",
+    "Because we know AI is not always reliable, users should take time to verify results.",
+    "Am I using this GenAI tool to support my own learning, or to bypass the learning process?"
+   ],
+   "ai_collaboration": [],
+   "disclosure": [
+    "Would I be comfortable explaining how I used AI in this assignment to my instructor or classmates?"
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "Students should use GenAI tools for coursework only with the explicit permission of each instructor",
+    "rationale": "The default is that students may use GenAI for coursework only when an instructor explicitly permits it, which is the definition of prohibited by default."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative AI can enhance learning, creativity, and research—but only when used thoughtfully.",
+    "rationale": "The policy states a benefit (enhancing learning, creativity, research) alongside comparable cautions about permission, reliability, and bypassing learning, giving benefits and risks similar weight."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document treats GenAI only as a tool/resource with risks (unreliable, may bypass learning) and uses no partner words like collaborator, coach, tutor, or assistant."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The only evidence is a reflective self-check question about being comfortable explaining AI use, which does not state a rule that students must disclose, cite, or attribute AI use, and the instructor-permission line concerns permission to use rather than disclosure."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students should use GenAI tools for coursework only with the explicit permission of each instructor",
+    "reason": "Default is no use unless the instructor explicitly permits, matching prohibited_by_default."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Generative AI can enhance learning, creativity, and research—but only when used thoughtfully.",
+    "reason": "Benefit is stated alongside comparable cautions (permission, reliability, bypassing learning), so balanced is reasonable."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No partner words appear; AI is described only as a tool with risks."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The comfort-explaining question is a reflective prompt, not a general rule requiring disclosure, citation or attribution."
+   }
+  },
+  "adjudicator": {}
+ }
+}

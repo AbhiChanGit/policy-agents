@@ -1,0 +1,155 @@
+{
+ "id": "mit",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Every class should have a clear and prominently posted policy on the use of generative AI;",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.45,
+   "input_tokens": 1679,
+   "output_tokens": 259,
+   "cost_usd": 0.0027617000000000006,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.21,
+   "input_tokens": 1864,
+   "output_tokens": 181,
+   "cost_usd": 0.0020002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.08,
+   "input_tokens": 1616,
+   "output_tokens": 166,
+   "cost_usd": 0.0018254,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.96,
+   "input_tokens": 1645,
+   "output_tokens": 143,
+   "cost_usd": 0.0015983000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 2.79,
+   "input_tokens": 1611,
+   "output_tokens": 135,
+   "cost_usd": 0.0015149000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.12,
+   "input_tokens": 2680,
+   "output_tokens": 389,
+   "cost_usd": 0.0088262,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+    "Every class should have a clear and prominently posted policy on the use of generative AI;",
+    "Instructors use an easily understandable format to communicate what is and is not permitted",
+    "The committee emphasizes how important it is that our students feel sure about when, where, and why AI is prohibited, allowed, or required."
+   ],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+    "rationale": "MIT sets no default on student AI use and leaves each instructor to set and clearly post their own class policy (prohibited, allowed, or required)."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Every class should have a clear and prominently posted policy on the use of generative AI;",
+    "rationale": "The text is procedural and neutral, requiring clear class-level AI policies with rationales and expressing neither strong benefits nor strong risks."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document only discusses requirements for posting clear AI-use policies and does not describe AI as a partner, collaborator, coach, tutor, or assistant."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The document requires instructors to post AI-use policies but never addresses student disclosure, citation, or attribution of AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+    "reason": "No institutional default; each class/instructor sets its own policy, which matches instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Every class should have a clear and prominently posted policy on the use of generative AI;",
+    "reason": "The text is procedural and neutral, with no dominant emphasis on benefits or risks."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No partner-type word is used to describe AI."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text never mentions student disclosure, citation or attribution of AI use."
+   }
+  },
+  "adjudicator": {}
+ }
+}

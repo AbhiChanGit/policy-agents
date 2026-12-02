@@ -1,0 +1,162 @@
+{
+ "id": "pomona",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "students must read the course syllabus carefully and discuss allowed uses with their instructor.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "openly allow students to use generative AI tools in their learning",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "a collaborating lab partner",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "they should be credited in the same way that you would share authorship.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.75,
+   "input_tokens": 1690,
+   "output_tokens": 285,
+   "cost_usd": 0.0030228000000000004,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 4.08,
+   "input_tokens": 1832,
+   "output_tokens": 254,
+   "cost_usd": 0.002727,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.97,
+   "input_tokens": 2000,
+   "output_tokens": 415,
+   "cost_usd": 0.0043538,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 4.02,
+   "input_tokens": 1656,
+   "output_tokens": 296,
+   "cost_usd": 0.0031294,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.25,
+   "input_tokens": 1836,
+   "output_tokens": 172,
+   "cost_usd": 0.0019074000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 7.24,
+   "input_tokens": 2714,
+   "output_tokens": 705,
+   "cost_usd": 0.0113071,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Courses in this tier do not allow the use of any AI.",
+    "students must read the course syllabus carefully and discuss allowed uses with their instructor.",
+    "Students can freely use generative AI tools and do not need to credit their use.",
+    "openly allow students to use generative AI tools in their learning"
+   ],
+   "tone": [
+    "openly allow students to use generative AI tools in their learning"
+   ],
+   "ai_collaboration": [
+    "a collaborating lab partner"
+   ],
+   "disclosure": [
+    "they should be credited in the same way that you would share authorship.",
+    "Students can freely use generative AI tools and do not need to credit their use."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "students must read the course syllabus carefully and discuss allowed uses with their instructor.",
+    "rationale": "The policy sets up tiers that range from no AI to free use, with no department-wide default, so each course and instructor determines what is allowed."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "openly allow students to use generative AI tools in their learning",
+    "rationale": "Sorting sentences: 1) pilot note - PROCEDURE. 2) \"do not allow the use of any AI\" - RISK (prohibition). 3) read syllabus, discuss with instructor - PROCEDURE. 4) credit like shared authorship - PROCEDURE. 5) \"freely use generative AI tools and do not need to credit\" - BENEFIT. 6) violation of Honor Policy - RISK. 7) \"openly allow students to use generative AI tools in their learning\" - BENEFIT. 8) lab partner collaborator framing - BENEFIT/PROCEDURE (fragment, neutral). Counts: benefit 2 (possibly 3 with the lab partner fragment), risk 2, procedure 4. Counts are within 1 and neither side is the main message. The document is a tiered system that spans from no-AI to free-use tiers, and it is largely procedural, so balanced fits."
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "a collaborating lab partner",
+    "rationale": "The policy describes AI with the partner phrase \"a collaborating lab partner\" in a tier that openly allows AI use, and says AI should be credited as shared authorship, which frames AI as a collaborator."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "they should be credited in the same way that you would share authorship.",
+    "rationale": "This is a tier system in which disclosure differs by tier (some tiers need credit, others say no credit is needed) and instructors set the policy, so it is not a general rule for all students."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "students must read the course syllabus carefully and discuss allowed uses with their instructor.",
+    "reason": "The department offers tiers ranging from no AI to free use, and each course or instructor picks one. No single default applies, so instructor_decides fits."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "openly allow students to use generative AI tools in their learning",
+    "reason": "The policy gives similar weight to prohibition tiers and open-use tiers, and the framing is mostly procedural. That makes it balanced."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "yes",
+    "quote": "a collaborating lab partner",
+    "reason": "AI is described approvingly with a partner word ('collaborating lab partner'), which meets the codebook rule for yes."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "they should be credited in the same way that you would share authorship.",
+    "reason": "Crediting is required only in some tiers, and another tier says no credit is needed. The requirement is set by tier and instructor, not by a general rule, so instructor_sets fits."
+   }
+  },
+  "adjudicator": {}
+ }
+}

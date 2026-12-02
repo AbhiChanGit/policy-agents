@@ -1,0 +1,179 @@
+{
+ "id": "uiuc",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "The appropriate use of generative AI varies from course to course.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+   "source": "coder_upheld",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.86,
+   "input_tokens": 1718,
+   "output_tokens": 384,
+   "cost_usd": 0.0074827,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.28,
+   "input_tokens": 1867,
+   "output_tokens": 182,
+   "cost_usd": 0.0059962999999999995,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.2,
+   "input_tokens": 1706,
+   "output_tokens": 184,
+   "cost_usd": 0.0058559,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.14,
+   "input_tokens": 1702,
+   "output_tokens": 159,
+   "cost_usd": 0.0054963,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 4.28,
+   "input_tokens": 1712,
+   "output_tokens": 334,
+   "cost_usd": 0.0074072,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 5.12,
+   "input_tokens": 2802,
+   "output_tokens": 473,
+   "cost_usd": 0.010154199999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "disclosure",
+   "wall_s": 4.42,
+   "input_tokens": 1976,
+   "output_tokens": 301,
+   "cost_usd": 0.01091,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Generative AI tools, such as ChatGPT, Co-pilot, and Gemini, are not permitted for any stage or phase of work in this class.",
+    "The appropriate use of generative AI varies from course to course.",
+    "AI tools may be used to assist with engineering design as long as proper attribution is provided."
+   ],
+   "tone": [
+    "AI programs are not a replacement for critical thinking, analysis, creativity, originality, and problem-solving.",
+    "Failure to abide by these guidelines is a violation of academic integrity."
+   ],
+   "ai_collaboration": [
+    "AI tools may be used to assist with engineering design as long as proper attribution is provided."
+   ],
+   "disclosure": [
+    "document and attribute all AI contributions to your coursework.",
+    "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+    "Failure to abide by these guidelines is a violation of academic integrity."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "The appropriate use of generative AI varies from course to course.",
+    "rationale": "The document is a set of sample statements for instructors (ranging from full prohibition to permitted with attribution) and states that appropriate use varies by course, so it sets no default and leaves the decision to each instructor."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+    "rationale": "The sample statements mix a full ban, permitted use with attribution, and warnings about integrity and critical thinking, so permissions and restrictions carry similar weight and the text is largely procedural."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document frames AI only as a tool that may assist with design (with attribution) and warns it is not a replacement for critical thinking; no partner/collaborator/tutor/assistant-as-role framing is used."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+    "rationale": "The document is a set of sample statements, one of which bans AI outright, and it says appropriate use varies by course, so attribution is an option instructors may adopt rather than a general requirement."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "The appropriate use of generative AI varies from course to course.",
+    "reason": "Document is a set of samples with no default; each instructor chooses, so instructor_decides fits."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+    "reason": "Mix of a ban, conditional permission and procedural statements carries similar weight; balanced is reasonable."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as a tool that may assist, with no partner/tutor/coach role framing, so no."
+   },
+   "disclosure": {
+    "verdict": "disagree",
+    "suggested_label": "required",
+    "quote": "document and attribute all AI contributions to your coursework.",
+    "reason": "This is a general directive that students document and attribute all AI contributions, not merely an option tied to one tier. It is a general rule stated as a requirement, and the integrity-violation line reinforces it. Under the rule, required fits better than instructor_sets."
+   }
+  },
+  "adjudicator": {
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+    "rationale": "The coder's argument won: the source is a set of sample statements, one banning AI outright, and it says appropriate use varies by course, so attribution is an instructor-adoptable option and not a general requirement."
+   }
+  }
+ }
+}

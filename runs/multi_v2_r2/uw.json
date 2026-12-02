@@ -1,0 +1,162 @@
+{
+ "id": "uw",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Since there is no single university-wide UW AI policy",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Generative AI tools can be valuable aids for learning when used thoughtfully",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "reviewed with UW Copilot as your research partner",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.65,
+   "input_tokens": 1679,
+   "output_tokens": 311,
+   "cost_usd": 0.0032817000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.88,
+   "input_tokens": 1767,
+   "output_tokens": 155,
+   "cost_usd": 0.0017305,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.59,
+   "input_tokens": 2017,
+   "output_tokens": 483,
+   "cost_usd": 0.0050355,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.86,
+   "input_tokens": 1679,
+   "output_tokens": 160,
+   "cost_usd": 0.0017717000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 4.65,
+   "input_tokens": 1840,
+   "output_tokens": 270,
+   "cost_usd": 0.0028878000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.92,
+   "input_tokens": 2716,
+   "output_tokens": 778,
+   "cost_usd": 0.0120451,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Since there is no single university-wide UW AI policy",
+    "instructors have the right to prohibit the use of AI tools"
+   ],
+   "tone": [
+    "Generative AI tools can be valuable aids for learning when used thoughtfully",
+    "Remember: AI results can be biased and inaccurate."
+   ],
+   "ai_collaboration": [
+    "reviewed with UW Copilot as your research partner",
+    "Generative AI tools can be valuable aids for learning when used thoughtfully"
+   ],
+   "disclosure": [
+    "you must briefly (1–2 sentences) identify the tool you used and describe how you used it",
+    "Failure to disclose AI use will be considered a violation of academic integrity standards."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Since there is no single university-wide UW AI policy",
+    "rationale": "The university sets no default and leaves AI-use decisions to each instructor, who may prohibit it or allow it with disclosure."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative AI tools can be valuable aids for learning when used thoughtfully",
+    "rationale": "Sorting each sentence: (1) \"no single university-wide UW AI policy\" = PROCEDURE. (2) \"instructors have the right to prohibit the use of AI tools\" = RISK (prohibition), though it is also about who decides. (3) \"briefly (1–2 sentences) identify the tool you used\" = PROCEDURE. (4) \"Failure to disclose AI use will be considered a violation of academic integrity\" = RISK (penalty). (5) \"Generative AI tools can be valuable aids for learning when used thoughtfully\" = BENEFIT. (6) \"Remember: AI results can be biased and inaccurate.\" = RISK. (7) \"reviewed with UW Copilot as your research partner\" = BENEFIT (encouragement, example of use). Counts: benefit 2, risk 3, procedure 2. Risk exceeds benefit by only 1, which is inside the balanced range. Neither side is clearly the main message: the text is largely about disclosure and instructor discretion, and it pairs an endorsement of AI as a learning aid with a warning about accuracy. Label: balanced."
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "reviewed with UW Copilot as your research partner",
+    "rationale": "The document approvingly describes UW Copilot as a \"research partner,\" which is a partner word used to frame AI as a collaborator rather than only to forbid it."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+    "rationale": "The page says there is no university-wide AI policy and instructors set their own, so the disclosure language appears only as sample syllabus wording for instructors to adopt, not as a general rule."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Since there is no single university-wide UW AI policy",
+    "reason": "No university default; instructors may prohibit or set their own rules, so instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Generative AI tools can be valuable aids for learning when used thoughtfully",
+    "reason": "Benefits are paired with a caution that AI results can be biased and inaccurate, giving similar weight, so balanced."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "reviewed with UW Copilot as your research partner",
+    "reason": "AI is approvingly described with the partner word 'research partner'."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+    "reason": "The disclosure language is in sample syllabus statements, not a university-wide rule, since there is no single UW AI policy. It is an option for instructors, so instructor_sets."
+   }
+  },
+  "adjudicator": {}
+ }
+}

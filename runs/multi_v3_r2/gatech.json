@@ -1,0 +1,170 @@
+{
+ "id": "gatech",
+ "pipeline": "multi",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "You should never include in your assignment anything that was not written directly by you without proper citation",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.66,
+   "input_tokens": 1715,
+   "output_tokens": 412,
+   "cost_usd": 0.004295299999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 5.26,
+   "input_tokens": 1864,
+   "output_tokens": 475,
+   "cost_usd": 0.0049402,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.39,
+   "input_tokens": 2118,
+   "output_tokens": 605,
+   "cost_usd": 0.0062656,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.98,
+   "input_tokens": 1755,
+   "output_tokens": 192,
+   "cost_usd": 0.0060383,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.83,
+   "input_tokens": 1844,
+   "output_tokens": 285,
+   "cost_usd": 0.0030382000000000004,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 8.42,
+   "input_tokens": 2796,
+   "output_tokens": 1045,
+   "cost_usd": 0.0107334,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Joyner says his policies aren't intended to stop students from using AI.",
+    "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+    "you are welcome to talk about your ideas and work with other people",
+    "However, all work you submit must be your own."
+   ],
+   "tone": [
+    "Joyner says his policies aren't intended to stop students from using AI.",
+    "Instead, use your interaction with the AI assistant as a learning experience",
+    "Students need to learn how to use AI effectively because they'll be expected to do so in the real world."
+   ],
+   "ai_collaboration": [
+    "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+    "you are welcome to talk about your ideas and work with other people",
+    "Instead, use your interaction with the AI assistant as a learning experience"
+   ],
+   "disclosure": [
+    "You should never include in your assignment anything that was not written directly by you without proper citation"
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+    "rationale": "AI use is allowed by default on the same terms as collaboration with other people, with the conditions that submitted work be the student's own and that any outside content be cited, so this fits permitted_with_conditions rather than encouraged, even though the text also says students need to learn to use AI."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world.",
+    "rationale": "[code rule from counts b4 r2 p1 main=benefit] 1. Policies not meant to stop AI use: benefit. 2. AI treated like collaboration with people: procedure (neutral framing). 3. Welcome to discuss ideas and work with others: benefit. 4. All submitted work must be your own: risk (integrity). 5. Never include unwritten work without citation: risk (prohibition). 6. Use AI interaction as a learning experience: benefit. 7. Students must learn AI for the real world: benefit.",
+    "benefit_count": 4,
+    "risk_count": 2,
+    "procedure_count": 1,
+    "main_message": "benefit",
+    "model_label": "positive"
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+    "rationale": "The policy approvingly frames AI assistance as equivalent to collaboration with other people and calls it an \"AI assistant\" to interact with and learn from, which is a collaborator framing."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "You should never include in your assignment anything that was not written directly by you without proper citation",
+    "rationale": "The policy treats AI assistance like collaboration with other people and states as a general rule that any content not written by the student must be properly cited."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+    "reason": "AI use is allowed by default (welcome to work with others/AI) with limits (all submitted work must be your own), so permitted_with_conditions fits."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world.",
+    "reason": "Benefits dominate: the policy is not meant to stop use, frames AI as a learning experience, and stresses real-world need. The conditions are procedural, not risk-heavy."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "We treat AI-based assistance, such as ChatGPT and Copilot, the same way we treat collaboration with other people:",
+    "reason": "AI is approvingly framed as a collaborator-like assistant, with the 'AI assistant' role and the collaboration analogy, so yes."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "You should never include in your assignment anything that was not written directly by you without proper citation",
+    "reason": "This is a general rule that students must cite non-original content, including AI output, so required."
+   }
+  },
+  "adjudicator": {}
+ }
+}

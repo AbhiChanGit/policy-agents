@@ -1,0 +1,63 @@
+{
+ "id": "mit",
+ "pipeline": "single",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "there are no Institute-wide requirements for setting policies on AI use in classes",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Instructors use an easily understandable format to communicate what is and is not permitted",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.41,
+   "input_tokens": 2022,
+   "output_tokens": 229,
+   "cost_usd": 0.002496,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "there are no Institute-wide requirements for setting policies on AI use in classes"
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Instructors use an easily understandable format to communicate what is and is not permitted"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  }
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "id": "vt",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Appropriate and inappropriate uses of generative AI vary from course to course.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "they will never be 100% accurate.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 2.57,
+   "input_tokens": 1703,
+   "output_tokens": 182,
+   "cost_usd": 0.0019941,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.69,
+   "input_tokens": 1992,
+   "output_tokens": 615,
+   "cost_usd": 0.006353,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.53,
+   "input_tokens": 1603,
+   "output_tokens": 160,
+   "cost_usd": 0.0017641000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 2.17,
+   "input_tokens": 1754,
+   "output_tokens": 151,
+   "cost_usd": 0.0016892,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 3.87,
+   "input_tokens": 2677,
+   "output_tokens": 444,
+   "cost_usd": 0.0085491,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Appropriate and inappropriate uses of generative AI vary from course to course.",
+    "rationale": "The policy sets no default and leaves acceptable genAI use to each course and instructor, directing faculty to address it in syllabi and basing conduct decisions on the guidance they provided."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "they will never be 100% accurate.",
+    "rationale": "[code rule from counts b1 r2 p4 main=neither] 1 varies by course: procedure. 2 GHS decisions based on faculty guidance: procedure. 3 update syllabus: procedure. 4 never 100% accurate: risk. 5 refrain from AI detection software: risk (warning/restriction). 6 TLOS recommends measured approach: procedure (neutral). 7 students can leverage AI to explore and reinforce learning: benefit. Risk leads benefit by only 1, and the document is mostly procedural guidance, so main message is neither.",
+    "benefit_count": 1,
+    "risk_count": 2,
+    "procedure_count": 4,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document frames generative AI as a resource students can leverage to explore and reinforce concepts, plus a policy risk, and never uses a partner word such as partner, collaborator, coach, tutor or assistant."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "No sentence in the provided text mentions disclosing, citing, attributing or acknowledging AI use; it only says that policies vary by course and that faculty guidance governs."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Appropriate and inappropriate uses of generative AI vary from course to course.",
+    "reason": "No institutional default; each instructor decides, matching instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "TLOS recommends a measured approach.",
+    "reason": "Benefits (explore concepts, reinforce learning) and risks (detectors inaccurate, violations) have similar weight; 'measured approach' signals balanced. The coder's quote is about detector inaccuracy, which is weaker support, but the label holds."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No partner word (partner, collaborator, tutor, coach) used approvingly; AI is described only as a tool to leverage, so no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No mention of students disclosing, citing or attributing AI use; not_stated."
+   }
+  },
+  "adjudicator": {}
+ }
+}

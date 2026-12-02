@@ -1,0 +1,161 @@
+{
+ "id": "berkeley",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "We wish to remind faculty of their authority over courses and curriculum, and to make clear that academic expectations should be established in the course syllabus.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Generative Artificial Intelligence (GenAI) technologies present significant new challenges and opportunities for how we teach, learn, and conduct research.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 4.13,
+   "input_tokens": 1753,
+   "output_tokens": 461,
+   "cost_usd": 0.004789099999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.98,
+   "input_tokens": 1973,
+   "output_tokens": 182,
+   "cost_usd": 0.0064203,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 6.67,
+   "input_tokens": 2163,
+   "output_tokens": 507,
+   "cost_usd": 0.0052901,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.99,
+   "input_tokens": 1755,
+   "output_tokens": 158,
+   "cost_usd": 0.0017592999999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.82,
+   "input_tokens": 1867,
+   "output_tokens": 142,
+   "cost_usd": 0.0016105000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.36,
+   "input_tokens": 2796,
+   "output_tokens": 692,
+   "cost_usd": 0.0115051,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "We wish to remind faculty of their authority over courses and curriculum, and to make clear that academic expectations should be established in the course syllabus.",
+    "we recommend that all faculty include a clear statement on their syllabus about course expectations regarding the use of Google Gemini or any other GenAI tool for course-related work.",
+    "In the absence of such a statement, students may be more likely to use these technologies inappropriately or fail to utilize them effectively as a learning tool.",
+    "Use of GenAI on assignments short-circuits the learning process"
+   ],
+   "tone": [
+    "Generative Artificial Intelligence (GenAI) technologies present significant new challenges and opportunities for how we teach, learn, and conduct research.",
+    "In the absence of such a statement, students may be more likely to use these technologies inappropriately or fail to utilize them effectively as a learning tool.",
+    "Use of GenAI on assignments short-circuits the learning process"
+   ],
+   "ai_collaboration": [
+    "In the absence of such a statement, students may be more likely to use these technologies inappropriately or fail to utilize them effectively as a learning tool."
+   ],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "We wish to remind faculty of their authority over courses and curriculum, and to make clear that academic expectations should be established in the course syllabus.",
+    "rationale": "The policy sets no default for student GenAI use and instead leaves it to each instructor to state expectations in their course syllabus."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative Artificial Intelligence (GenAI) technologies present significant new challenges and opportunities for how we teach, learn, and conduct research.",
+    "rationale": "Sorting the five sentences. (1) \"challenges and opportunities\" mentions both sides, so I counted it as 1 benefit and 1 risk. (2) Faculty authority and syllabus expectations: procedure. (3) Recommending a syllabus statement: procedure. (4) Without a statement students may use GenAI inappropriately or fail to use it effectively as a learning tool: risk. Its \"use effectively as a learning tool\" part hints at a benefit, but the sentence is mainly a warning, so I counted it as risk. (5) \"Use of GenAI on assignments short-circuits the learning process\": risk. Counts: benefit 1, risk 3 (or 2 if sentence 1 is counted as procedure), procedure 2. The raw count favors cautious by 2, but the text's main purpose is procedural guidance. It tells instructors to set expectations in the syllabus and frames GenAI as both challenge and opportunity. The risk statements justify the syllabus recommendation and are not a restriction or prohibition. Neither side is the main message, and most of the text is procedure, so I chose balanced."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document frames GenAI only as a tool/learning resource and a risk (it \"short-circuits the learning process\"), with no partner word such as collaborator, tutor, coach or assistant used approvingly."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The document only recommends instructors state course expectations on GenAI in syllabi and never mentions disclosing, citing, or attributing AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "We wish to remind faculty of their authority over courses and curriculum, and to make clear that academic expectations should be established in the course syllabus.",
+    "reason": "No institutional default allows or prohibits use. Each faculty member sets expectations in the syllabus, which fits instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Generative Artificial Intelligence (GenAI) technologies present significant new challenges and opportunities for how we teach, learn, and conduct research.",
+    "reason": "The text is largely procedural. It pairs challenges with opportunities and also mentions using GenAI effectively as a learning tool. The one risk statement, that it short-circuits learning, does not clearly dominate, so balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "no",
+    "quote": "",
+    "reason": "GenAI is described only as a tool or a risk. No partner word such as partner, collaborator, coach or tutor is used approvingly."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text never requires students to disclose, cite or attribute GenAI use. It only recommends that syllabi state expectations."
+   }
+  },
+  "adjudicator": {}
+ }
+}

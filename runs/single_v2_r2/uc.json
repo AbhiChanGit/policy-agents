@@ -1,0 +1,63 @@
+{
+ "id": "uc",
+ "pipeline": "single",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Communicate with your instructors about the acceptability and appropriate use of AI",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "This information is not intended as a list of restrictions, but as a compass",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "AI is a powerful partner.",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.01,
+   "input_tokens": 2289,
+   "output_tokens": 236,
+   "cost_usd": 0.0025927000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Communicate with your instructors about the acceptability and appropriate use of AI"
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "This information is not intended as a list of restrictions, but as a compass"
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "AI is a powerful partner."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  }
+ }
+}

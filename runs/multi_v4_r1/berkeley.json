@@ -1,0 +1,145 @@
+{
+ "id": "berkeley",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "We wish to remind faculty of their authority over courses and curriculum, and to make clear that academic expectations should be established in the course syllabus.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "cautious",
+   "quote": "Use of GenAI on assignments short-circuits the learning process",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 4.66,
+   "input_tokens": 1766,
+   "output_tokens": 178,
+   "cost_usd": 0.0067925,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 8.9,
+   "input_tokens": 2055,
+   "output_tokens": 850,
+   "cost_usd": 0.012359699999999998,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 4.64,
+   "input_tokens": 1666,
+   "output_tokens": 166,
+   "cost_usd": 0.00832,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.98,
+   "input_tokens": 1817,
+   "output_tokens": 142,
+   "cost_usd": 0.008684,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 5.74,
+   "input_tokens": 2768,
+   "output_tokens": 642,
+   "cost_usd": 0.0108931,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "We wish to remind faculty of their authority over courses and curriculum, and to make clear that academic expectations should be established in the course syllabus.",
+    "rationale": "The policy sets no default for student genAI use and instead leaves expectations to each instructor's syllabus statement."
+   },
+   "tone": {
+    "label": "cautious",
+    "quote": "Use of GenAI on assignments short-circuits the learning process",
+    "rationale": "[code rule from counts b0 r2 p3 main=neither] 1) \"challenges and opportunities\": mixed/neutral framing, PROCEDURE. 2) Faculty authority, syllabus expectations: PROCEDURE. 3) Recommend a syllabus statement on GenAI use: PROCEDURE. 4) Without a statement students may misuse or fail to use AI well as a learning tool: RISK. 5) GenAI short-circuits learning: RISK. No sentence is clearly benefit-only. The text is mostly about who decides and how to communicate expectations, with risk as the only evaluative content. So I read it as balanced with a procedural main message, though the rule will likely compute cautious because risk leads 2-0.",
+    "benefit_count": 0,
+    "risk_count": 2,
+    "procedure_count": 3,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document frames GenAI only as a tool, learning resource, or risk (e.g., \"learning tool\", \"short-circuits the learning process\") and uses no partner words such as collaborator, partner, coach, tutor or assistant."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The text only recommends that instructors put GenAI expectations in their syllabus and never mentions disclosing, citing, or attributing AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "We wish to remind faculty of their authority over courses and curriculum, and to make clear that academic expectations should be established in the course syllabus.",
+    "reason": "No institutional default is set; each instructor decides via syllabus statement."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Use of GenAI on assignments short-circuits the learning process",
+    "reason": "Opportunities are mentioned once in passing, while the only substantive evaluative claim is a risk, so risks dominate; balanced would need genuinely similar weight."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "no",
+    "quote": "",
+    "reason": "GenAI is described only as a tool or risk, with no partner-type word used approvingly."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "not_stated",
+    "quote": "",
+    "reason": "The text never mentions disclosing, citing, or attributing GenAI use; it only recommends a syllabus statement about expectations."
+   }
+  },
+  "adjudicator": {}
+ }
+}

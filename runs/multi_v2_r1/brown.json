@@ -1,0 +1,157 @@
+{
+ "id": "brown",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.24,
+   "input_tokens": 1657,
+   "output_tokens": 257,
+   "cost_usd": 0.0059687,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.47,
+   "input_tokens": 1804,
+   "output_tokens": 173,
+   "cost_usd": 0.0056543,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.82,
+   "input_tokens": 1982,
+   "output_tokens": 389,
+   "cost_usd": 0.0075864,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.26,
+   "input_tokens": 1623,
+   "output_tokens": 152,
+   "cost_usd": 0.0051103,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.17,
+   "input_tokens": 1771,
+   "output_tokens": 146,
+   "cost_usd": 0.0050533999999999996,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.4,
+   "input_tokens": 2672,
+   "output_tokens": 397,
+   "cost_usd": 0.0080591,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+    "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front.",
+    "Some examples show how to make it very clear that AI is not appropriate at all for this class."
+   ],
+   "tone": [
+    "We cannot sit and wait for this to happen to us.",
+    "proceed thoughtfully and prudently"
+   ],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+    "rationale": "The text sets no default for student genAI use and leaves the decision to each faculty member, who is expected to state expectations clearly up front."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front.",
+    "rationale": "Sorting sentences: (1) faculty have full agency to set policy – PROCEDURE; (2) markers/indicators to make expectations clear up front – PROCEDURE; (3) examples of making clear AI is not appropriate in a class – RISK/restriction (but framed as a communication example); (4) \"We cannot sit and wait for this to happen to us\" – mild urgency, neither clearly benefit nor risk, leaning RISK/urgency; (5) \"proceed thoughtfully and prudently\" – PROCEDURE/mild caution. Counts: benefit 0, risk 2, procedure 3. Risk does not outnumber benefit by 2 and the text is mostly procedural (who decides, how to communicate expectations), with no main message to restrict or to promote. Therefore balanced."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document discusses faculty policy and clear expectations about AI use, with no partner-type words (partner, collaborator, tutor, assistant, etc.) describing AI approvingly."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "No sentence in the document mentions disclosing, citing, attributing or documenting AI use; it only says faculty set their own policies and expectations should be clear."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "the faculty have full agency to establish their policy.",
+    "reason": "No institutional default is stated; each faculty member sets policy, matching instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "proceed thoughtfully and prudently",
+    "reason": "The text is procedural and neutral, focused on setting clear expectations, with no dominant benefit or risk framing. Balanced fits. The coder's quote is procedural, so it supports the label."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No partner-type wording describes AI approvingly, so the label is no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text has no disclosure, citation or attribution requirement, so not_stated."
+   }
+  },
+  "adjudicator": {}
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "id": "uw",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Since there is no single university-wide UW AI policy",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "reviewed with UW Copilot as your research partner",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "you must briefly (1–2 sentences) identify the tool you used and describe how you used it",
+   "source": "coder_upheld",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 2.52,
+   "input_tokens": 1692,
+   "output_tokens": 163,
+   "cost_usd": 0.0018030000000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.6,
+   "input_tokens": 1981,
+   "output_tokens": 762,
+   "cost_usd": 0.0078219,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.42,
+   "input_tokens": 1592,
+   "output_tokens": 166,
+   "cost_usd": 0.0018230000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.42,
+   "input_tokens": 1743,
+   "output_tokens": 323,
+   "cost_usd": 0.0034081,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.77,
+   "input_tokens": 2719,
+   "output_tokens": 849,
+   "cost_usd": 0.012767100000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "disclosure",
+   "wall_s": 2.79,
+   "input_tokens": 2211,
+   "output_tokens": 220,
+   "cost_usd": 0.011040000000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Since there is no single university-wide UW AI policy",
+    "rationale": "The document states there is no university-wide default and leaves AI policy to each instructor, who may prohibit it or set disclosure requirements in their own course policies."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+    "rationale": "[code rule from counts b2 r2 p3 main=neither] 1. No single university-wide policy: procedure. 2. Instructors have right to prohibit AI: procedure (who decides). 3. Briefly identify tool and how used: procedure. 4. Failure to disclose is a violation: risk. 5. AI can be valuable aids for learning: benefit. 6. AI results can be biased and inaccurate: risk. 7. Reviewed with UW Copilot as research partner: benefit (permitted helpful use). Benefit and risk tie at 2 each, so the main message is procedural/even.",
+    "benefit_count": 2,
+    "risk_count": 2,
+    "procedure_count": 3,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "reviewed with UW Copilot as your research partner",
+    "rationale": "The document uses the partner word \"research partner\" approvingly to describe UW Copilot, framing AI as a collaborator, even though other parts treat AI as a tool or risk."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "you must briefly (1–2 sentences) identify the tool you used and describe how you used it",
+    "rationale": "The disclosure requirement is second-person sample syllabus language on a page for instructors, which states there is no university-wide policy and leaves AI rules to each instructor, so it is not a general rule."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Since there is no single university-wide UW AI policy",
+    "reason": "No university default exists, and instructors decide, including the right to prohibit. This matches instructor_decides."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "balanced",
+    "quote": "Generative AI tools can be valuable aids for learning when used thoughtfully",
+    "reason": "The balanced label is plausible. Benefits ('valuable aids') and risks ('biased and inaccurate') get similar weight, alongside procedural content. The coder's quote is about a disclosure violation, so it does not show the benefit/risk balance. That quote does not support the label."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "reviewed with UW Copilot as your research partner",
+    "reason": "The AI is described approvingly with the partner word 'research partner', which meets the yes rule."
+   },
+   "disclosure": {
+    "verdict": "disagree",
+    "suggested_label": "required",
+    "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+    "reason": "The text states a general rule: students 'must' identify the tool and how it was used. It also says failing to disclose is an integrity violation. That is required, not instructor_sets, which covers only options, tiers or sample statements."
+   }
+  },
+  "adjudicator": {
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "you must briefly (1–2 sentences) identify the tool you used and describe how you used it",
+    "rationale": "The coder's argument wins: the document says there is no single university-wide UW AI policy and that instructors set their own rules, so the \"you must ... identify the tool\" wording reads as sample syllabus language for instructors to copy, not a general rule, which makes it instructor_sets under the decision rule."
+   }
+  }
+ }
+}

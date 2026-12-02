@@ -1,0 +1,168 @@
+{
+ "id": "uiuc",
+ "pipeline": "multi",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "The appropriate use of generative AI varies from course to course.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "cautious",
+   "quote": "Failure to abide by these guidelines is a violation of academic integrity.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.76,
+   "input_tokens": 1718,
+   "output_tokens": 384,
+   "cost_usd": 0.0074827,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.28,
+   "input_tokens": 1867,
+   "output_tokens": 178,
+   "cost_usd": 0.0059562999999999994,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.04,
+   "input_tokens": 2104,
+   "output_tokens": 555,
+   "cost_usd": 0.0096057,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.21,
+   "input_tokens": 1702,
+   "output_tokens": 162,
+   "cost_usd": 0.0055263,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.16,
+   "input_tokens": 1894,
+   "output_tokens": 193,
+   "cost_usd": 0.006015400000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.41,
+   "input_tokens": 2739,
+   "output_tokens": 756,
+   "cost_usd": 0.0119171,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Generative AI tools, such as ChatGPT, Co-pilot, and Gemini, are not permitted for any stage or phase of work in this class.",
+    "The appropriate use of generative AI varies from course to course.",
+    "AI tools may be used to assist with engineering design as long as proper attribution is provided."
+   ],
+   "tone": [
+    "AI programs are not a replacement for critical thinking, analysis, creativity, originality, and problem-solving.",
+    "Failure to abide by these guidelines is a violation of academic integrity."
+   ],
+   "ai_collaboration": [
+    "AI tools may be used to assist with engineering design as long as proper attribution is provided."
+   ],
+   "disclosure": [
+    "document and attribute all AI contributions to your coursework.",
+    "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+    "Failure to abide by these guidelines is a violation of academic integrity."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "The appropriate use of generative AI varies from course to course.",
+    "rationale": "The document is a set of sample statements (including a ban and a permitted-with-attribution option) with no college-wide default, stating that appropriate use varies by course, so the decision is left to each instructor."
+   },
+   "tone": {
+    "label": "cautious",
+    "quote": "Failure to abide by these guidelines is a violation of academic integrity.",
+    "rationale": "[code rule from counts b1 r3 p2 main=risk] 1: risk (prohibition). 2: procedure (varies by course). 3: procedure (attribution). 4: risk (integrity penalty). 5: risk (not a replacement for critical thinking). 6: benefit (permitted design use with attribution).",
+    "benefit_count": 1,
+    "risk_count": 3,
+    "procedure_count": 2,
+    "main_message": "risk",
+    "model_label": "cautious"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document frames AI only as a tool that may be used to assist with design, with attribution requirements and warnings, and uses no partner word (partner, collaborator, coach, tutor, assistant as a role) approvingly."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+    "rationale": "This is a page of sample syllabus statements that instructors copy and adapt, and it says AI use varies from course to course. The attribution requirements appear only inside those sample statements, so they are not a general rule for all students."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "The appropriate use of generative AI varies from course to course.",
+    "reason": "College-level sample statements range from prohibition to permitted use, with no single default, so instructor_decides fits."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Failure to abide by these guidelines is a violation of academic integrity.",
+    "reason": "The text stresses integrity violations, prohibition, and AI not replacing critical thinking. Benefits get little weight, so risks dominate and cautious fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as a tool or a risk, never with a partner word, so the label is no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+    "reason": "The attribution requirements appear inside optional sample statements that instructors choose from, not as a general rule, so instructor_sets fits. The coder's quote mentions attribution and supports the label."
+   }
+  },
+  "adjudicator": {}
+ }
+}

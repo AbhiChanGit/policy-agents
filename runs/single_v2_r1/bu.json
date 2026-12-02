@@ -1,0 +1,63 @@
+{
+ "id": "bu",
+ "pipeline": "single",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "Students are encouraged to learn how to use AI tools",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "to enhance, not damage—their developing writing, coding, and communications skills.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.23,
+   "input_tokens": 2285,
+   "output_tokens": 218,
+   "cost_usd": 0.0057155999999999995,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "Students are encouraged to learn how to use AI tools"
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "to enhance, not damage—their developing writing, coding, and communications skills."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  }
+ }
+}

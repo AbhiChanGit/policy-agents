@@ -1,0 +1,161 @@
+{
+ "id": "vt",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Appropriate and inappropriate uses of generative AI vary from course to course.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "TLOS recommends a measured approach.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.69,
+   "input_tokens": 1690,
+   "output_tokens": 326,
+   "cost_usd": 0.0034328,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.22,
+   "input_tokens": 1821,
+   "output_tokens": 177,
+   "cost_usd": 0.0019559,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.23,
+   "input_tokens": 2067,
+   "output_tokens": 402,
+   "cost_usd": 0.0042305,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.1,
+   "input_tokens": 1679,
+   "output_tokens": 154,
+   "cost_usd": 0.0017117000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.0,
+   "input_tokens": 1804,
+   "output_tokens": 140,
+   "cost_usd": 0.0015841999999999998,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.39,
+   "input_tokens": 2679,
+   "output_tokens": 412,
+   "cost_usd": 0.004391699999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Appropriate and inappropriate uses of generative AI vary from course to course.",
+    "GHS decisions about any potential violation will be based on what guidance faculty provided.",
+    "Regularly update your syllabus and other course documentation to directly address generative AI"
+   ],
+   "tone": [
+    "they will never be 100% accurate.",
+    "TLOS recommends a measured approach.",
+    "Students can leverage generative AI to explore new concepts, reinforce what they are learning in the classroom",
+    "refrain from using AI detection software to check students’ assignments/exams."
+   ],
+   "ai_collaboration": [
+    "Students can leverage generative AI to explore new concepts, reinforce what they are learning in the classroom"
+   ],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Appropriate and inappropriate uses of generative AI vary from course to course.",
+    "rationale": "The policy sets no university-wide default and leaves permitted or prohibited AI use to each instructor's course guidance, with faculty advised to address it in their syllabi."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "TLOS recommends a measured approach.",
+    "rationale": "Sorting sentences: (1) Appropriate/inappropriate uses vary by course - PROCEDURE. (2) GHS decisions based on faculty guidance - PROCEDURE. (3) Update syllabus to address generative AI - PROCEDURE. (4) \"they will never be 100% accurate\" - RISK (limits of detection tools). (5) Refrain from using AI detection software - RISK/caution. (6) TLOS recommends a measured approach - PROCEDURE/neutral. (7) Students can leverage generative AI to explore new concepts and reinforce learning - BENEFIT. Counts: benefit 1, risk 2, procedure 4. Risk exceeds benefit by only 1, and most of the text is procedural (who decides, syllabus updates). Neither side is the main message, and the risk items concern detection tool limits rather than AI harms. So: balanced."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document frames generative AI as a resource students can leverage to explore concepts and reinforce learning, with no partner word such as collaborator, tutor, coach, or assistant used to describe it."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "No sentence in the policy text mentions disclosing, citing, attributing, or documenting AI use, so disclosure is not addressed."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Appropriate and inappropriate uses of generative AI vary from course to course.",
+    "reason": "No institutional default is set; use varies by course and faculty guidance, so instructor_decides fits."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "TLOS recommends a measured approach.",
+    "reason": "Benefits (students can leverage AI to explore concepts) and risks (detectors never accurate, violations) carry similar weight, plus procedural guidance, so balanced."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as something students can leverage, i.e. a tool; no partner word is used."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text never mentions disclosure, citation, or attribution by students, so not_stated."
+   }
+  },
+  "adjudicator": {}
+ }
+}

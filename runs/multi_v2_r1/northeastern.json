@@ -1,0 +1,164 @@
+{
+ "id": "northeastern",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "Khoury College encourages less — and potentially zero — AI use in introductory courses",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Khoury College encourages less — and potentially zero — AI use in introductory courses",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "By the time you graduate, AI will be a colleague you'd work with just as you'd work with other software developers.",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.91,
+   "input_tokens": 1738,
+   "output_tokens": 449,
+   "cost_usd": 0.0082127,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.78,
+   "input_tokens": 1907,
+   "output_tokens": 199,
+   "cost_usd": 0.0063263,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.6,
+   "input_tokens": 2182,
+   "output_tokens": 494,
+   "cost_usd": 0.0094364,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.72,
+   "input_tokens": 1755,
+   "output_tokens": 165,
+   "cost_usd": 0.0057683000000000005,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.45,
+   "input_tokens": 1852,
+   "output_tokens": 131,
+   "cost_usd": 0.0052274,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.75,
+   "input_tokens": 2777,
+   "output_tokens": 817,
+   "cost_usd": 0.0126791,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Khoury College encourages less — and potentially zero — AI use in introductory courses",
+    "This approach is because research has shown that unrestricted AI use can hinder learning for beginners.",
+    "grasp and master the fundamentals first, then leverage AI to accelerate tasks.",
+    "In higher-level courses, faculty will incorporate AI in a variety of novel ways."
+   ],
+   "tone": [
+    "This approach is because research has shown that unrestricted AI use can hinder learning for beginners.",
+    "grasp and master the fundamentals first, then leverage AI to accelerate tasks.",
+    "We will expose you to ways that AI can become a coach so you can become a better developer.",
+    "By the time you graduate, AI will be a colleague you'd work with just as you'd work with other software developers.",
+    "In higher-level courses, faculty will incorporate AI in a variety of novel ways."
+   ],
+   "ai_collaboration": [
+    "We will expose you to ways that AI can become a coach so you can become a better developer.",
+    "By the time you graduate, AI will be a colleague you'd work with just as you'd work with other software developers."
+   ],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "Khoury College encourages less — and potentially zero — AI use in introductory courses",
+    "rationale": "The text sets a default of limited AI use that varies by course level (minimal in intro courses, more integrated in advanced ones), which is conditional permission rather than a prohibition, an instructor-only decision, or general encouragement."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Khoury College encourages less — and potentially zero — AI use in introductory courses",
+    "rationale": "Sorting sentences: (1) \"grasp and master the fundamentals first, then leverage AI to accelerate tasks\" = BENEFIT (sequenced, encourages AI after fundamentals). (2) \"encourages less — and potentially zero — AI use in introductory courses\" = RISK (restriction). (3) \"research has shown that unrestricted AI use can hinder learning for beginners\" = RISK. (4) \"need to struggle and experience firsthand... line-by-line coding, testing, and debugging\" = RISK/limits (protects learning without AI). (5) \"AI can become a coach so you can become a better developer\" = BENEFIT. (6) \"AI will be a colleague you'd work with...\" = BENEFIT (career need). (7) \"faculty will incorporate AI in a variety of novel ways\" = BENEFIT. Counts: benefit 4, risk 3, procedure 0. The difference is 1, which is within the balanced range. Neither side is clearly the main message: the text restricts AI in intro courses but frames this as a stage in a path toward full AI integration and career readiness. So it is balanced, not positive or cautious."
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "By the time you graduate, AI will be a colleague you'd work with just as you'd work with other software developers.",
+    "rationale": "The document approvingly frames AI as a coach and a colleague, which are partner words, rather than only a tool or risk."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The document discusses when to use AI in courses but never mentions disclosing, citing, or attributing AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Khoury College encourages less — and potentially zero — AI use in introductory courses",
+    "reason": "Use is limited in intro courses but allowed and integrated later (\"In higher-level courses, faculty will incorporate AI\"). That is a default with limits, so permitted_with_conditions fits."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "We will expose you to ways that AI can become a coach so you can become a better developer.",
+    "reason": "Risks for beginners (\"unrestricted AI use can hinder learning\") are weighed about equally against benefits (coach, colleague, accelerating tasks), so balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "By the time you graduate, AI will be a colleague you'd work with just as you'd work with other software developers.",
+    "reason": "AI is approvingly described with the partner words \"colleague\" and \"coach\", so the label is yes."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text says nothing about disclosing, citing or attributing AI use, so not_stated is correct."
+   }
+  },
+  "adjudicator": {}
+ }
+}

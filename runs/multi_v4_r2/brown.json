@@ -1,0 +1,145 @@
+{
+ "id": "brown",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.48,
+   "input_tokens": 1670,
+   "output_tokens": 165,
+   "cost_usd": 0.0050968,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 6.43,
+   "input_tokens": 1959,
+   "output_tokens": 670,
+   "cost_usd": 0.0101757,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.43,
+   "input_tokens": 1570,
+   "output_tokens": 143,
+   "cost_usd": 0.0048668,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.36,
+   "input_tokens": 1721,
+   "output_tokens": 143,
+   "cost_usd": 0.0048819,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.24,
+   "input_tokens": 2672,
+   "output_tokens": 441,
+   "cost_usd": 0.008499099999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+    "rationale": "The university sets no default and leaves the policy to each instructor, asking only that expectations be made clear up front."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front.",
+    "rationale": "[code rule from counts b1 r2 p2 main=neither] 1. Faculty have full agency: procedure (who decides). 2. Markers/indicators for clear expectations: procedure. 3. Examples of making AI not appropriate: risk (prohibition). 4. We cannot sit and wait: benefit (encouragement to engage; a judgment call, it could also be read as urgency). 5. Proceed thoughtfully and prudently: risk (caution). Risk leads by only 1, so main_message decides. The document is mainly about process and instructor-set expectations, so it is \"neither\", which gives balanced.",
+    "benefit_count": 1,
+    "risk_count": 2,
+    "procedure_count": 2,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The text covers faculty agency and clear expectations about AI use, and it never describes AI with a partner word like collaborator, tutor, coach or assistant."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The text only says faculty set their own AI policies and expectations should be clear, and no sentence mentions disclosing, citing or attributing AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "the faculty have full agency to establish their policy.",
+    "reason": "No institutional default is given; each faculty member sets policy, matching instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front.",
+    "reason": "The text is procedural and neutral, with a mild caution ('proceed thoughtfully and prudently') and an action-oriented note ('We cannot sit and wait'). No side dominates, so balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No partner word describes AI approvingly, so the label is no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text says nothing about students disclosing, citing or attributing AI use. Clear expectations up front are not a disclosure rule, so not_stated fits."
+   }
+  },
+  "adjudicator": {}
+ }
+}

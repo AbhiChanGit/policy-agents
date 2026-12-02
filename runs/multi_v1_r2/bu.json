@@ -1,0 +1,159 @@
+{
+ "id": "bu",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "Students are encouraged to learn how to use AI tools",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Students are encouraged to learn how to use AI tools",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.38,
+   "input_tokens": 1676,
+   "output_tokens": 283,
+   "cost_usd": 0.0030014,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.01,
+   "input_tokens": 1782,
+   "output_tokens": 156,
+   "cost_usd": 0.001742,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.14,
+   "input_tokens": 1675,
+   "output_tokens": 164,
+   "cost_usd": 0.0018113,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.04,
+   "input_tokens": 1642,
+   "output_tokens": 142,
+   "cost_usd": 0.0015880000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 2.94,
+   "input_tokens": 1629,
+   "output_tokens": 135,
+   "cost_usd": 0.0015167000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.77,
+   "input_tokens": 2649,
+   "output_tokens": 453,
+   "cost_usd": 0.0093422,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Students are encouraged to learn how to use AI tools",
+    "For educators, the policy creates a baseline to ensure fair grading for both those who do and do not use AI tools."
+   ],
+   "tone": [
+    "Students are encouraged to learn how to use AI tools",
+    "to enhance, not damage—their developing writing, coding, and communications skills.",
+    "CDS challenges the rest of the university to think through how they can take generative AI seriously"
+   ],
+   "ai_collaboration": [],
+   "disclosure": [
+    "The GAIA policy stresses transparency, fairness, and honoring relevant stakeholders"
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "rationale": "The policy explicitly encourages students to learn to use AI tools, while stressing transparency and fairness, so the default is encouragement."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "rationale": "The policy encourages AI use and urges the university to take generative AI seriously, while transparency and fairness appear as supporting safeguards rather than dominant concerns."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document describes AI only as tools to be used transparently and fairly, with no partner/collaborator/coach/tutor/assistant-as-role framing."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The text only mentions \"transparency\" as a general policy value and never states that students must disclose, cite, or attribute AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "reason": "The text explicitly encourages students to learn to use AI tools, which matches the 'encouraged' rule."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "reason": "Benefits (skill enhancement, taking AI seriously) dominate; transparency and fairness are supporting values, not dominant risks."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as tools. No partner, collaborator, coach, tutor or assistant-as-role wording appears. The policy name 'Generative AI Assistance' is a title, not an approving role description."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "'Transparency' is stated only as a general value. No rule requires students to disclose, cite or attribute AI use, so not_stated fits."
+   }
+  },
+  "adjudicator": {}
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "id": "dartmouth",
+ "pipeline": "single",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "Dartmouth assumes the general rule that GenAI tools are disallowed by default in courses",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Dartmouth recognizes emergent Generative Artificial Intelligence technologies as powerful tools for learning.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "Use of GenAI tools require acknowledgement for academic integrity.",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.22,
+   "input_tokens": 2593,
+   "output_tokens": 305,
+   "cost_usd": 0.0033131,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "Dartmouth assumes the general rule that GenAI tools are disallowed by default in courses"
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Dartmouth recognizes emergent Generative Artificial Intelligence technologies as powerful tools for learning.",
+    "benefit_count": 2,
+    "risk_count": 0,
+    "procedure_count": 5,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "Use of GenAI tools require acknowledgement for academic integrity."
+   }
+  }
+ }
+}

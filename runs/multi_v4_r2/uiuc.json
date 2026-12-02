@@ -1,0 +1,161 @@
+{
+ "id": "uiuc",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "The appropriate use of generative AI varies from course to course.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "cautious",
+   "quote": "Generative AI tools, such as ChatGPT, Co-pilot, and Gemini, are not permitted for any stage or phase of work in this class.",
+   "source": "coder_upheld",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "document and attribute all AI contributions to your coursework.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.34,
+   "input_tokens": 1731,
+   "output_tokens": 236,
+   "cost_usd": 0.0025369000000000004,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.52,
+   "input_tokens": 2020,
+   "output_tokens": 493,
+   "cost_usd": 0.005135799999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.76,
+   "input_tokens": 1631,
+   "output_tokens": 154,
+   "cost_usd": 0.0017069000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.19,
+   "input_tokens": 1782,
+   "output_tokens": 235,
+   "cost_usd": 0.0025320000000000004,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.48,
+   "input_tokens": 2754,
+   "output_tokens": 785,
+   "cost_usd": 0.0081292,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "tone",
+   "wall_s": 5.12,
+   "input_tokens": 2476,
+   "output_tokens": 544,
+   "cost_usd": 0.0125086,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "The appropriate use of generative AI varies from course to course.",
+    "rationale": "The college offers sample statements ranging from a full prohibition to permitted use with attribution, setting no default and leaving the choice to each instructor."
+   },
+   "tone": {
+    "label": "cautious",
+    "quote": "Generative AI tools, such as ChatGPT, Co-pilot, and Gemini, are not permitted for any stage or phase of work in this class.",
+    "rationale": "[code rule from counts b1 r3 p2 main=risk] 1 prohibition: risk. 2 varies by course: procedure. 3 document and attribute: procedure. 4 failure is integrity violation: risk. 5 AI not a replacement for critical thinking: risk. 6 AI may assist engineering design with attribution: benefit.",
+    "benefit_count": 1,
+    "risk_count": 3,
+    "procedure_count": 2,
+    "main_message": "risk",
+    "model_label": "cautious"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document treats AI only as a permitted or prohibited tool (e.g., \"AI tools may be used to assist with engineering design\") with no partner/collaborator/coach/tutor framing."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "document and attribute all AI contributions to your coursework.",
+    "rationale": "The page is a set of sample statements for instructors to adopt (e.g., \"appropriate use varies from course to course\"), so the attribution requirement appears only as optional sample text rather than a general rule."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "instructor_decides",
+    "quote": "The appropriate use of generative AI varies from course to course.",
+    "reason": "College-level page of sample statements ranging from prohibition to permitted use. No single default is set, so each instructor decides."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "balanced",
+    "quote": "AI tools may be used to assist with engineering design as long as proper attribution is provided.",
+    "reason": "The samples span a full prohibition, a permitted-with-attribution option, and a note that AI does not replace critical thinking. Risks and benefits carry similar weight, and the text is largely procedural. The coder's quote is one sample prohibition for a single class, so it does not show that risks dominate."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "no",
+    "quote": "",
+    "reason": "AI is described only as a tool or a risk. No partner word such as partner, collaborator, coach or tutor is used approvingly."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "instructor_sets",
+    "quote": "document and attribute all AI contributions to your coursework.",
+    "reason": "The attribution language appears in sample statements that instructors may adopt. It is not a college-wide rule, so the disclosure decision rests with the instructor."
+   }
+  },
+  "adjudicator": {
+   "tone": {
+    "label": "cautious",
+    "quote": "Generative AI tools, such as ChatGPT, Co-pilot, and Gemini, are not permitted for any stage or phase of work in this class.",
+    "rationale": "The coder's argument wins: the counts are risk 3, benefit 1 and procedure 2. Risk leads by 2, so the rule gives cautious. The critic's balanced reading goes by overall impression instead of the counts."
+   }
+  }
+ }
+}

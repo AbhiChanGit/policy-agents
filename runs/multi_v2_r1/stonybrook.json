@@ -1,0 +1,163 @@
+{
+ "id": "stonybrook",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "AI may be used in undergraduate classes if and only if the instructor permits it in writing.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "cautious",
+   "quote": "AI may not be used as a wholesale substitute for the work expected of students.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "AI use must be attributed (e.g., you must cite your sources and how they were used).",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.83,
+   "input_tokens": 1762,
+   "output_tokens": 397,
+   "cost_usd": 0.007788699999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.38,
+   "input_tokens": 1986,
+   "output_tokens": 177,
+   "cost_usd": 0.006422300000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.61,
+   "input_tokens": 2131,
+   "output_tokens": 364,
+   "cost_usd": 0.0079324,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.38,
+   "input_tokens": 1728,
+   "output_tokens": 156,
+   "cost_usd": 0.0055703,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.39,
+   "input_tokens": 1893,
+   "output_tokens": 160,
+   "cost_usd": 0.0056814000000000005,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.03,
+   "input_tokens": 2789,
+   "output_tokens": 639,
+   "cost_usd": 0.0109471,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "AI may not be used as a wholesale substitute for the work expected of students.",
+    "AI may be used in undergraduate classes if and only if the instructor permits it in writing.",
+    "AI may be used in graduate classes if and only if the instructor permits it in writing.",
+    "must publish it on their class website, in syllabi, and/or in assignment documents.",
+    "AI should have very limited use in theses and dissertations, and then only if it is integral to the work itself.",
+    "AI may be used for brainstorming ideas, for exam preparation, for finding initial information."
+   ],
+   "tone": [
+    "AI may not be used as a wholesale substitute for the work expected of students.",
+    "AI may be used for brainstorming ideas, for exam preparation, for finding initial information.",
+    "designed to protect both instructors and students from potential pitfalls."
+   ],
+   "ai_collaboration": [],
+   "disclosure": [
+    "AI use must be attributed (e.g., you must cite your sources and how they were used)."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "AI may be used in undergraduate classes if and only if the instructor permits it in writing.",
+    "rationale": "The policy bars AI use in undergraduate and graduate classes unless the instructor permits it in writing, so the default is prohibition with an instructor override."
+   },
+   "tone": {
+    "label": "cautious",
+    "quote": "AI may not be used as a wholesale substitute for the work expected of students.",
+    "rationale": "Sorting sentences: BENEFIT: \"AI may be used for brainstorming ideas, for exam preparation, for finding initial information.\" (1). RISK: no wholesale substitute (prohibition); use only if instructor permits in writing (undergrad); same for graduate; very limited use in theses/dissertations; \"protect ... from potential pitfalls\" (5). PROCEDURE: attribution/citation requirement; must publish policy on class website/syllabi (2). Counts: benefit 1, risk 5, procedure 2. Risk outnumbers benefit by 2 or more, and the text's main purpose is to restrict AI use (permission gates, limits, pitfalls framing), with benefits being a single minor allowance. Label: cautious."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The policy treats AI only as a permitted-with-conditions resource (brainstorming, exam prep, finding information) and a risk, with no partner/collaborator/tutor/assistant framing."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "AI use must be attributed (e.g., you must cite your sources and how they were used).",
+    "rationale": "The department policy states as a general rule that AI use must be attributed, and it is not sample syllabus text or tied to a single tier."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI may be used in undergraduate classes if and only if the instructor permits it in writing.",
+    "reason": "Use is allowed only with written instructor permission, so the default is prohibition."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI may not be used as a wholesale substitute for the work expected of students.",
+    "reason": "Restrictions and limits dominate the text, including the limit on theses. The brainstorming allowance is minor, so risks outweigh benefits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "no",
+    "quote": "",
+    "reason": "AI is treated only as a tool or resource, with no approving partner word such as partner, coach or tutor."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI use must be attributed (e.g., you must cite your sources and how they were used).",
+    "reason": "This is a general rule that students must attribute AI use, which fits the 'required' label."
+   }
+  },
+  "adjudicator": {}
+ }
+}

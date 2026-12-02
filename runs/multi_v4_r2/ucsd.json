@@ -1,0 +1,145 @@
+{
+ "id": "ucsd",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "The consortium offers six turnkey courses that integrate generative AI into the curriculum.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Industry, meanwhile, now expects new software engineers to be fluent in these tools.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 2.62,
+   "input_tokens": 1642,
+   "output_tokens": 170,
+   "cost_usd": 0.005034800000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.22,
+   "input_tokens": 1931,
+   "output_tokens": 294,
+   "cost_usd": 0.006303700000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.46,
+   "input_tokens": 1542,
+   "output_tokens": 142,
+   "cost_usd": 0.0047448,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 2.57,
+   "input_tokens": 1693,
+   "output_tokens": 140,
+   "cost_usd": 0.0047399,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 3.27,
+   "input_tokens": 2633,
+   "output_tokens": 377,
+   "cost_usd": 0.007703099999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "The consortium offers six turnkey courses that integrate generative AI into the curriculum.",
+    "rationale": "The text says genAI is integrated into the curriculum and that students are taught to program with LLMs because industry expects fluency, so it encourages use."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Industry, meanwhile, now expects new software engineers to be fluent in these tools.",
+    "rationale": "[code rule from counts b4 r0 p0 main=benefit] 1: AI transformed programming - benefit. 2: consortium offers six AI courses - benefit. 3: UCSD teaching LLM programming for years - benefit. 4: industry expects fluency - benefit (career need).",
+    "benefit_count": 4,
+    "risk_count": 0,
+    "procedure_count": 0,
+    "main_message": "benefit",
+    "model_label": "positive"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The text describes generative AI as tools students must learn to program with and be fluent in, with no partner, collaborator, tutor, coach or assistant framing."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The text only describes AI-integrated curriculum and industry expectations, and never mentions disclosing, citing, or attributing AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "The consortium offers six turnkey courses that integrate generative AI into the curriculum.",
+    "reason": "Integration of genAI into the curriculum fits 'encouraged'."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Industry, meanwhile, now expects new software engineers to be fluent in these tools.",
+    "reason": "Benefits dominate; no risks are mentioned."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as a tool, with no partner word such as partner, collaborator or tutor."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text has no mention of disclosure, citation or attribution."
+   }
+  },
+  "adjudicator": {}
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "id": "harvard",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "All faculty are required to inform students of the policies governing generative AI use in class.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "We specifically forbid the use of ChatGPT or any other generative artificial intelligence (AI) tools",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "Any such use must be appropriately acknowledged and cited.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.81,
+   "input_tokens": 1729,
+   "output_tokens": 334,
+   "cost_usd": 0.0035167,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 5.3,
+   "input_tokens": 1915,
+   "output_tokens": 435,
+   "cost_usd": 0.008718299999999998,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.36,
+   "input_tokens": 1707,
+   "output_tokens": 199,
+   "cost_usd": 0.0060099,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.92,
+   "input_tokens": 1695,
+   "output_tokens": 141,
+   "cost_usd": 0.0015833000000000004,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.69,
+   "input_tokens": 1671,
+   "output_tokens": 255,
+   "cost_usd": 0.0027209,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.62,
+   "input_tokens": 2818,
+   "output_tokens": 459,
+   "cost_usd": 0.010078199999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "All faculty are required to inform students of the policies governing generative AI use in class.",
+    "it is the student’s responsibility to conform to expectations for each course",
+    "We specifically forbid the use of ChatGPT or any other generative artificial intelligence (AI) tools",
+    "The default is that such use is disallowed unless otherwise stated.",
+    "This course encourages students to explore the use of generative artificial intelligence (GAI) tools"
+   ],
+   "tone": [
+    "This course encourages students to explore the use of generative artificial intelligence (GAI) tools",
+    "Harvard supports responsible experimentation with generative AI tools"
+   ],
+   "ai_collaboration": [],
+   "disclosure": [
+    "Any such use must be appropriately acknowledged and cited."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "All faculty are required to inform students of the policies governing generative AI use in class.",
+    "rationale": "The guidance sets no university-wide default and has each instructor choose and communicate a policy. The \"forbid\", \"disallowed by default\" and \"encourages\" lines are sample course statements that range across the spectrum, not a single institutional default."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "We specifically forbid the use of ChatGPT or any other generative artificial intelligence (AI) tools",
+    "rationale": "The policy is largely procedural, requiring instructors to state clear rules, and it mixes prohibition (default disallowed) with encouragement of responsible experimentation, so neither benefits nor restrictions dominate."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document treats generative AI only as tools to be permitted, forbidden, or cited, with no partner/collaborator/tutor/assistant framing."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "Any such use must be appropriately acknowledged and cited.",
+    "rationale": "The citation requirement appears only within one sample course-policy statement (for a course encouraging GAI use), while the document leaves the policy to each instructor, so disclosure is not a general rule."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "All faculty are required to inform students of the policies governing generative AI use in class.",
+    "reason": "The document sets no institution-wide default. Each instructor chooses and communicates a policy. The forbid, default-disallowed and encourage lines are sample course statements."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Harvard supports responsible experimentation with generative AI tools",
+    "reason": "The text is mostly procedural and mixes prohibition with encouragement, so neither benefits nor risks dominate. Balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as tools to be permitted, forbidden or cited. No partner word is used approvingly."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Any such use must be appropriately acknowledged and cited.",
+    "reason": "The citation requirement appears only in a sample course statement, not as a general rule, so instructor_sets fits."
+   }
+  },
+  "adjudicator": {}
+ }
+}

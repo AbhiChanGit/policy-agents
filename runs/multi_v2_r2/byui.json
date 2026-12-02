@@ -1,0 +1,165 @@
+{
+ "id": "byui",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "Approach the use of generative AI tools with the same collaborative spirit as pair programming,",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "A statement indicating that AI was used to aid in its production is required in all works.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 4.53,
+   "input_tokens": 1694,
+   "output_tokens": 441,
+   "cost_usd": 0.004583199999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.18,
+   "input_tokens": 1837,
+   "output_tokens": 187,
+   "cost_usd": 0.005926300000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.27,
+   "input_tokens": 2078,
+   "output_tokens": 363,
+   "cost_usd": 0.0038416,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.98,
+   "input_tokens": 1737,
+   "output_tokens": 164,
+   "cost_usd": 0.0018175,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.11,
+   "input_tokens": 1840,
+   "output_tokens": 154,
+   "cost_usd": 0.0017278000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.38,
+   "input_tokens": 2763,
+   "output_tokens": 451,
+   "cost_usd": 0.004790099999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "Use generative AI tools for code completion, debugging, and optimization to enhance performance and efficiency.",
+    "Treat generative AI as a supplementary learning resource,"
+   ],
+   "tone": [
+    "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "Use generative AI tools for code completion, debugging, and optimization to enhance performance and efficiency.",
+    "Treat generative AI as a supplementary learning resource,"
+   ],
+   "ai_collaboration": [
+    "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "Approach the use of generative AI tools with the same collaborative spirit as pair programming,",
+    "Treat generative AI as a supplementary learning resource,"
+   ],
+   "disclosure": [
+    "A statement indicating that AI was used to aid in its production is required in all works.",
+    "students should indicate what and where these portions are in the work."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "rationale": "The policy explicitly urges students to explore and use generative AI tools for coding and learning, with only a disclosure requirement attached, so encouragement is the dominant stance."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "rationale": "Sorted sentences: (1) Explore and use AI for coding, ideas, problems: BENEFIT. (2) Collaborative spirit like pair programming: BENEFIT. (3) Supplementary learning resource: BENEFIT. (4) Code completion, debugging, optimization for performance: BENEFIT. (5) AI-use statement required in all works: PROCEDURE. (6) Students indicate what and where portions are: PROCEDURE. Counts: benefit 4, risk 0, procedure 2. Benefit outnumbers risk by 4, and no risk sentences appear; the disclosure requirements are neutral procedure. The text's main message is encouragement, so the tone is positive."
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "Approach the use of generative AI tools with the same collaborative spirit as pair programming,",
+    "rationale": "The policy approvingly frames generative AI use as akin to pair programming, a collaborative partner role, beyond merely a tool."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "A statement indicating that AI was used to aid in its production is required in all works.",
+    "rationale": "The department-level policy states as a general rule that an AI-use statement is required in all works, so disclosure is mandatory."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Explore and use generative AI tools to assist with coding tasks, generate new ideas, and solve complex problems.",
+    "reason": "The policy explicitly encourages students to explore and use genAI tools, so encouraged fits."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Use generative AI tools for code completion, debugging, and optimization to enhance performance and efficiency.",
+    "reason": "Benefits dominate the text and no risks are emphasized, so positive fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Approach the use of generative AI tools with the same collaborative spirit as pair programming,",
+    "reason": "AI is approvingly framed with the partner term pair programming, so yes fits."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "A statement indicating that AI was used to aid in its production is required in all works.",
+    "reason": "This is a general rule that applies to all works, so required fits."
+   }
+  },
+  "adjudicator": {}
+ }
+}

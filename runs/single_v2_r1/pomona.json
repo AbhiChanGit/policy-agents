@@ -1,0 +1,63 @@
+{
+ "id": "pomona",
+ "pipeline": "single",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "students must read the course syllabus carefully and discuss allowed uses with their instructor.",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Courses in this tier do not allow the use of any AI.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "a collaborating lab partner",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "they should be credited in the same way that you would share authorship.",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 4.35,
+   "input_tokens": 2299,
+   "output_tokens": 426,
+   "cost_usd": 0.0078516,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "students must read the course syllabus carefully and discuss allowed uses with their instructor."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Courses in this tier do not allow the use of any AI."
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "a collaborating lab partner"
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "they should be credited in the same way that you would share authorship."
+   }
+  }
+ }
+}

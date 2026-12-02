@@ -1,0 +1,169 @@
+{
+ "id": "stanford",
+ "pipeline": "multi",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "The purpose of this guidance is not to prohibit the use of Generative AI, but to provide a framework for its",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "However, students must document and disclose any other uses of AI related to coursework.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.99,
+   "input_tokens": 1740,
+   "output_tokens": 431,
+   "cost_usd": 0.0080407,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 4.51,
+   "input_tokens": 1916,
+   "output_tokens": 378,
+   "cost_usd": 0.0081523,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.17,
+   "input_tokens": 2167,
+   "output_tokens": 341,
+   "cost_usd": 0.007717700000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 4.54,
+   "input_tokens": 1756,
+   "output_tokens": 363,
+   "cost_usd": 0.0077523,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.03,
+   "input_tokens": 1867,
+   "output_tokens": 167,
+   "cost_usd": 0.0056474,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.5,
+   "input_tokens": 2799,
+   "output_tokens": 767,
+   "cost_usd": 0.0122671,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+    "Students may not use AI tools to create deliverables (e.g., assignments, projects, presentations, essays, reports)",
+    "Instructors may determine what constitutes permissible and impermissible AI use in their courses and assignments.",
+    "Students are responsible for understanding each of their course and assignment AI policies."
+   ],
+   "tone": [
+    "The purpose of this guidance is not to prohibit the use of Generative AI, but to provide a framework for its",
+    "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+    "Students may not use AI tools to create deliverables (e.g., assignments, projects, presentations, essays, reports)"
+   ],
+   "ai_collaboration": [
+    "If the use of a human tutor is permitted for a given task, then it is likely that the use of generative AI",
+    "Students may use generative AI tools to practice and prepare for coursework, to support learning"
+   ],
+   "disclosure": [
+    "However, students must document and disclose any other uses of AI related to coursework."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+    "rationale": "The default allows student AI use for practice and learning, with limits (no AI-created deliverables, disclosure of other uses), and instructors can adjust this, but the default takes precedence under the tie-break."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "The purpose of this guidance is not to prohibit the use of Generative AI, but to provide a framework for its",
+    "rationale": "[code rule from counts b2 r1 p4 main=neither] 1 benefit (may use to practice/prepare); 2 risk (may not create deliverables); 3 procedure (instructors determine); 4 procedure (document/disclose); 5 benefit (not to prohibit, framework); 6 procedure (human tutor analogy, decision heuristic); 7 procedure (students responsible for understanding policies)",
+    "benefit_count": 2,
+    "risk_count": 1,
+    "procedure_count": 4,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+    "rationale": "The document frames AI as a permitted tool for practice and learning, and \"tutor\" refers only to a human used as a permissibility analogy, so AI is not itself described as a partner or collaborator."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "However, students must document and disclose any other uses of AI related to coursework.",
+    "rationale": "The university-level guidance states as a general rule that students must document and disclose AI use beyond what is permitted or set by instructors, and it is not sample syllabus text."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+    "reason": "A default exists (study use allowed, creating deliverables not allowed), with instructor override. The tie-break says to code the default, so permitted_with_conditions."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "The purpose of this guidance is not to prohibit the use of Generative AI, but to provide a framework for its",
+    "reason": "Permissions and restrictions carry similar weight, and the language is procedural and neutral, so balanced."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students may use generative AI tools to practice and prepare for coursework, to support learning",
+    "reason": "AI is described as a tool. The human tutor sentence is only an analogy for deciding what is permitted. It does not describe AI as a partner, so no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "However, students must document and disclose any other uses of AI related to coursework.",
+    "reason": "This is a general rule that students must disclose, so required."
+   }
+  },
+  "adjudicator": {}
+ }
+}

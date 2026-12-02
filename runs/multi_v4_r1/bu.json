@@ -1,0 +1,145 @@
+{
+ "id": "bu",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "Students are encouraged to learn how to use AI tools",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Students are encouraged to learn how to use AI tools",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.16,
+   "input_tokens": 1689,
+   "output_tokens": 145,
+   "cost_usd": 0.0049727999999999994,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 5.32,
+   "input_tokens": 1978,
+   "output_tokens": 545,
+   "cost_usd": 0.0090017,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.33,
+   "input_tokens": 1589,
+   "output_tokens": 153,
+   "cost_usd": 0.0050428,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.18,
+   "input_tokens": 1740,
+   "output_tokens": 133,
+   "cost_usd": 0.0048579,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.44,
+   "input_tokens": 2658,
+   "output_tokens": 660,
+   "cost_usd": 0.0106331,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "rationale": "The policy explicitly encourages students to learn to use AI tools, which matches the encouraged category."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "rationale": "[code rule from counts b3 r0 p2 main=benefit] 1. Students encouraged to learn AI tools: benefit. 2. Enhance, not damage, their skills: benefit (the \"not damage\" part is a mild caution, but the sentence mainly encourages). 3. Baseline for fair grading for educators: procedure. 4. Stresses transparency, fairness, honoring stakeholders: procedure (principles, neutral). 5. Challenges the university to take generative AI seriously: benefit (encouragement).",
+    "benefit_count": 3,
+    "risk_count": 0,
+    "procedure_count": 2,
+    "main_message": "benefit",
+    "model_label": "positive"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document describes AI only as tools to be used transparently and fairly, with no partner word such as collaborator, partner, tutor, coach or assistant used to frame AI as a collaborator."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The text only mentions \"transparency\" in general terms and never states that students must disclose, cite, or attribute AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "reason": "Explicit encouragement for students to learn and use AI tools matches the 'encouraged' definition."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Students are encouraged to learn how to use AI tools",
+    "reason": "Benefits dominate: encouragement, enhancing skills, and challenging the university to take AI seriously. Risks appear only in the passing phrase 'not damage', so the tone is not balanced or cautious."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as a tool. No partner, coach, tutor or similar word is used."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text says the policy 'stresses transparency', but it sets no rule that students must disclose, cite or attribute AI use. That makes 'not_stated' the best label."
+   }
+  },
+  "adjudicator": {}
+ }
+}

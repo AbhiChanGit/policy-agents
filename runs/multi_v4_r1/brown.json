@@ -1,0 +1,145 @@
+{
+ "id": "brown",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 4.76,
+   "input_tokens": 1670,
+   "output_tokens": 165,
+   "cost_usd": 0.006278499999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 6.77,
+   "input_tokens": 1959,
+   "output_tokens": 571,
+   "cost_usd": 0.0111552,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 4.55,
+   "input_tokens": 1570,
+   "output_tokens": 146,
+   "cost_usd": 0.0048968,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 4.18,
+   "input_tokens": 1721,
+   "output_tokens": 145,
+   "cost_usd": 0.00833,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.57,
+   "input_tokens": 2672,
+   "output_tokens": 402,
+   "cost_usd": 0.0106948,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+    "rationale": "The university sets no default and leaves the decision to each instructor, asking only that expectations be made clear up front."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "The key is developing markers or indicators that make expectations surrounding AI clear to everyone up front.",
+    "rationale": "[code rule from counts b1 r2 p2 main=neither] 1. Faculty have full agency: procedure. 2. Markers make expectations clear: procedure. 3. Examples of AI not appropriate in class: risk (prohibition). 4. \"Cannot sit and wait\": benefit (urge to engage). 5. \"Proceed thoughtfully and prudently\": risk (caution). Piles are close and the text is mostly about who decides and how to set expectations.",
+    "benefit_count": 1,
+    "risk_count": 2,
+    "procedure_count": 2,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The text covers faculty agency and clear expectations about AI use, and it never describes AI with an approving partner word such as collaborator, tutor, coach or assistant."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The text only says faculty set their own AI policies and expectations should be clear up front; no sentence mentions disclosing, citing, or attributing AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "the faculty have full agency to establish their policy.",
+    "reason": "No institutional default is stated; each instructor decides, matching instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "proceed thoughtfully and prudently",
+    "reason": "Text is procedural and neutral, with no dominant benefits or risks. 'Prudently' and 'AI is not appropriate' are offset by 'cannot sit and wait', so balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No partner word is used for AI. It is treated only as something to set expectations about, so no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text has no rule on disclosure, citation or attribution, so not_stated."
+   }
+  },
+  "adjudicator": {}
+ }
+}

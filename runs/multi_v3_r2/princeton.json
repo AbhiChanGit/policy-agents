@@ -1,0 +1,163 @@
+{
+ "id": "princeton",
+ "pipeline": "multi",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "explicit about their AI/ChatGPT policies in course syllabi",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "We can’t ignore these tools, and I think that’s become that much more evident even in the last six months,",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "students cannot use outside tutors, whether that tutor is an AI bot or not.",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.14,
+   "input_tokens": 1650,
+   "output_tokens": 260,
+   "cost_usd": 0.0027688,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.04,
+   "input_tokens": 1778,
+   "output_tokens": 163,
+   "cost_usd": 0.0018116,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.14,
+   "input_tokens": 2006,
+   "output_tokens": 337,
+   "cost_usd": 0.0035744,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.15,
+   "input_tokens": 1633,
+   "output_tokens": 187,
+   "cost_usd": 0.0020371,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.04,
+   "input_tokens": 1764,
+   "output_tokens": 154,
+   "cost_usd": 0.0017202000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.57,
+   "input_tokens": 2679,
+   "output_tokens": 746,
+   "cost_usd": 0.0077317,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Princeton’s policies have remained the same as before the introduction of generative AI",
+    "explicit about their AI/ChatGPT policies in course syllabi",
+    "students cannot use outside tutors, whether that tutor is an AI bot or not."
+   ],
+   "tone": [
+    "We can’t ignore these tools, and I think that’s become that much more evident even in the last six months,"
+   ],
+   "ai_collaboration": [
+    "students cannot use outside tutors, whether that tutor is an AI bot or not."
+   ],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "explicit about their AI/ChatGPT policies in course syllabi",
+    "rationale": "Princeton sets no university-wide default for genAI use and leaves it to each instructor to state their AI policy in the course syllabus."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "We can’t ignore these tools, and I think that’s become that much more evident even in the last six months,",
+    "rationale": "[code rule from counts b1 r1 p2 main=neither] 1. Policies unchanged since before generative AI: procedure. 2. Explicit about AI/ChatGPT policies in syllabi: procedure. 3. Students cannot use outside tutors, AI bot or not: risk (prohibition). 4. We can't ignore these tools: benefit (acknowledges need/importance of engaging with AI).",
+    "benefit_count": 1,
+    "risk_count": 1,
+    "procedure_count": 2,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "students cannot use outside tutors, whether that tutor is an AI bot or not.",
+    "rationale": "The partner word \"tutor\" appears only in a prohibition on outside tutors (AI or not), and the rest of the text treats AI as tools to not ignore, so it is not framed approvingly as a collaborator."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "No sentence in the document mentions disclosing, citing, or attributing AI use; it only notes that instructors state AI policies in syllabi and that outside tutors are not allowed."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "explicit about their AI/ChatGPT policies in course syllabi",
+    "reason": "No institution-wide default is set; each instructor states the AI policy in the syllabus, which fits instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "We can’t ignore these tools, and I think that’s become that much more evident even in the last six months,",
+    "reason": "The text is mostly procedural and neutral. It has a restriction on outside tutors and an acknowledgment that the tools matter, with neither dominating, so balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "students cannot use outside tutors, whether that tutor is an AI bot or not.",
+    "reason": "The partner word 'tutor' appears only in a prohibition, and AI is not described approvingly as a partner, so the label is no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The document has no rule or option about disclosing, citing or attributing AI use, so not_stated."
+   }
+  },
+  "adjudicator": {}
+ }
+}

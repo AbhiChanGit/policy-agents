@@ -1,0 +1,145 @@
+{
+ "id": "uw",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Since there is no single university-wide UW AI policy",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Generative AI tools can be valuable aids for learning when used thoughtfully",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "reviewed with UW Copilot as your research partner",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "you must briefly (1–2 sentences) identify the tool you used and describe how you used it",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.46,
+   "input_tokens": 1692,
+   "output_tokens": 165,
+   "cost_usd": 0.008414000000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 6.91,
+   "input_tokens": 1981,
+   "output_tokens": 751,
+   "cost_usd": 0.0110737,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.3,
+   "input_tokens": 1592,
+   "output_tokens": 150,
+   "cost_usd": 0.007864,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 4.35,
+   "input_tokens": 1743,
+   "output_tokens": 266,
+   "cost_usd": 0.009628,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.48,
+   "input_tokens": 2718,
+   "output_tokens": 807,
+   "cost_usd": 0.012343100000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Since there is no single university-wide UW AI policy",
+    "rationale": "The document states there is no university-wide default and leaves AI use decisions (including prohibition) to each instructor, supported by guidance on disclosure and course policies."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative AI tools can be valuable aids for learning when used thoughtfully",
+    "rationale": "[code rule from counts b2 r2 p3 main=neither] 1. No single university-wide policy: procedure (who decides). 2. Instructors can prohibit AI tools: procedure (who decides, instructor authority). 3. Briefly identify the tool and how it was used: procedure (disclosure). 4. Failure to disclose is an academic integrity violation: risk (penalty). 5. Generative AI tools can be valuable aids for learning: benefit. 6. AI results can be biased and inaccurate: risk (warning). 7. Reviewed with UW Copilot as research partner: benefit (permitted helpful use, shown as a disclosure example). Benefit and risk are tied 2-2 and procedure is the largest pile, so the document is mostly procedural and even.",
+    "benefit_count": 2,
+    "risk_count": 2,
+    "procedure_count": 3,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "reviewed with UW Copilot as your research partner",
+    "rationale": "The document uses the partner word \"research partner\" approvingly to describe UW Copilot, which frames AI as a collaborator."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "you must briefly (1–2 sentences) identify the tool you used and describe how you used it",
+    "rationale": "There is no university-wide policy, and the disclosure requirement appears as sample syllabus-style language that instructors may adopt, not as a general rule for all students."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Since there is no single university-wide UW AI policy",
+    "reason": "No institutional default exists and instructors may prohibit or permit, which matches instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Generative AI tools can be valuable aids for learning when used thoughtfully",
+    "reason": "The text gives benefits and risks (\"AI results can be biased and inaccurate\") similar weight, plus procedural content, so balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "reviewed with UW Copilot as your research partner",
+    "reason": "AI is described approvingly with the partner word \"research partner\", so the label is yes."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "you must briefly (1–2 sentences) identify the tool you used and describe how you used it",
+    "reason": "The document says there is no university-wide policy, so the disclosure wording reads as sample syllabus language that instructors choose to adopt. Under the codebook that is instructor_sets, not a general rule."
+   }
+  },
+  "adjudicator": {}
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "id": "uc",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Communicate with your instructors about the acceptability and appropriate use of AI",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "This information is not intended as a list of restrictions, but as a compass",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "AI is a powerful partner.",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.55,
+   "input_tokens": 1693,
+   "output_tokens": 184,
+   "cost_usd": 0.0053788,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 7.03,
+   "input_tokens": 1982,
+   "output_tokens": 745,
+   "cost_usd": 0.0110177,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.2,
+   "input_tokens": 1593,
+   "output_tokens": 144,
+   "cost_usd": 0.004968800000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.18,
+   "input_tokens": 1744,
+   "output_tokens": 142,
+   "cost_usd": 0.0049639,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.12,
+   "input_tokens": 2685,
+   "output_tokens": 414,
+   "cost_usd": 0.0082811,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Communicate with your instructors about the acceptability and appropriate use of AI",
+    "rationale": "The policy sets no default and defers acceptability of AI use to each instructor, with only general framing language (\"powerful partner\", \"not a list of restrictions\") that does not explicitly encourage student use."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "This information is not intended as a list of restrictions, but as a compass",
+    "rationale": "[code rule from counts b3 r1 p2 main=benefit] 1 Communicate with instructors: procedure. 2 Faculty provide guidance: procedure. 3 Align with Student Code of Conduct: risk. 4 AI is a powerful partner: benefit. 5 Not restrictions but a compass: benefit. 6 Champion integrity, discovery, responsibility: benefit (mixed, but the champion/discovery tone is encouraging).",
+    "benefit_count": 3,
+    "risk_count": 1,
+    "procedure_count": 2,
+    "main_message": "benefit",
+    "model_label": "positive"
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "AI is a powerful partner.",
+    "rationale": "The document approvingly describes AI with the partner word \"partner,\" framing it as a collaborator rather than only a tool or risk."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The text never mentions disclosing, citing, or attributing AI use; it only says to communicate with instructors and follow the Code of Conduct."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Communicate with your instructors about the acceptability and appropriate use of AI",
+    "reason": "No default is set; acceptability is left to each instructor, consistent with instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI is a powerful partner.",
+    "reason": "Benefits dominate: AI is called a powerful partner and the text says it is not a list of restrictions. Risks are barely mentioned beyond the code of conduct."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI is a powerful partner.",
+    "reason": "AI is approvingly described with the partner word, so the rule for yes applies."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text has no requirement or mention of disclosing, citing or attributing AI use, so not_stated."
+   }
+  },
+  "adjudicator": {}
+ }
+}

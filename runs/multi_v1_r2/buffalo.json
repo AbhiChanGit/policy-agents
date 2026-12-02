@@ -1,0 +1,161 @@
+{
+ "id": "buffalo",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "the use of Generative AI tools in a supporting role; e.g., editing for grammar",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Generative AI tools can help students communicate in an unfamiliar language",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "such content must be clearly identified",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.38,
+   "input_tokens": 1727,
+   "output_tokens": 300,
+   "cost_usd": 0.0031764999999999996,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.27,
+   "input_tokens": 1837,
+   "output_tokens": 195,
+   "cost_usd": 0.0060063,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.29,
+   "input_tokens": 1731,
+   "output_tokens": 191,
+   "cost_usd": 0.0020869,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.35,
+   "input_tokens": 1711,
+   "output_tokens": 161,
+   "cost_usd": 0.0055523,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.78,
+   "input_tokens": 1659,
+   "output_tokens": 249,
+   "cost_usd": 0.0026597,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.74,
+   "input_tokens": 2803,
+   "output_tokens": 465,
+   "cost_usd": 0.0100782,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "Generative AI is not a substitute for careful, thoughtful, well-reasoned thought",
+    "the use of Generative AI tools in a supporting role; e.g., editing for grammar"
+   ],
+   "tone": [
+    "Generative AI tools can help students communicate in an unfamiliar language",
+    "Generative AI is not a substitute for careful, thoughtful, well-reasoned thought",
+    "its output can be incorrect, misleading, or otherwise harmful"
+   ],
+   "ai_collaboration": [
+    "the use of Generative AI tools in a supporting role; e.g., editing for grammar"
+   ],
+   "disclosure": [
+    "such content must be clearly identified"
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "the use of Generative AI tools in a supporting role; e.g., editing for grammar",
+    "rationale": "The policy allows genAI by default in a supporting role (e.g., grammar editing, language help) with conditions of author responsibility and clear identification of AI content, without prohibiting use or deferring to instructors."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative AI tools can help students communicate in an unfamiliar language",
+    "rationale": "The policy states a benefit (help with communicating in an unfamiliar language, and supporting roles like grammar editing) and also states risks (incorrect or harmful output, no substitute for thought, author responsibility) with similar weight."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The policy frames Generative AI as a tool in a supporting role (e.g., grammar editing) and warns of risks, without using partner words like collaborator, partner, coach, tutor, or assistant as a role."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "such content must be clearly identified",
+    "rationale": "The department policy states as a general rule that generative AI content in scholarly work must be clearly identified, which is a mandatory disclosure requirement rather than an option."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "the use of Generative AI tools in a supporting role; e.g., editing for grammar",
+    "reason": "Some use is allowed by default (supporting role) with conditions such as identification and author responsibility; no prohibition or deferral to instructors."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Generative AI is not a substitute for careful, thoughtful, well-reasoned thought",
+    "reason": "Benefits (language help, supporting role) and risks (incorrect or harmful output) are given similar weight, so balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described as a tool in a supporting role, with no partner word such as partner, coach, or tutor. 'Supporting role' is not an approving partner role."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "such content must be clearly identified",
+    "reason": "This is a general mandatory rule for identifying AI content in scholarly work, not an option or a tier."
+   }
+  },
+  "adjudicator": {}
+ }
+}

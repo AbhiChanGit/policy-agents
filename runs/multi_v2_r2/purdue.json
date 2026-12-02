@@ -1,0 +1,173 @@
+{
+ "id": "purdue",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "These guidelines encouraged instructors to clarify their stance on AI usage within their syllabi and throughout the semester.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "However, caution must be used, as information entered into AI tools",
+   "source": "critic",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.96,
+   "input_tokens": 1741,
+   "output_tokens": 287,
+   "cost_usd": 0.0030478999999999997,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.92,
+   "input_tokens": 1868,
+   "output_tokens": 189,
+   "cost_usd": 0.0020806,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.78,
+   "input_tokens": 2117,
+   "output_tokens": 331,
+   "cost_usd": 0.0075464,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.7,
+   "input_tokens": 1707,
+   "output_tokens": 145,
+   "cost_usd": 0.0016245,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.59,
+   "input_tokens": 1855,
+   "output_tokens": 150,
+   "cost_usd": 0.0016893,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 7.63,
+   "input_tokens": 2756,
+   "output_tokens": 777,
+   "cost_usd": 0.0121951,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "tone",
+   "wall_s": 6.64,
+   "input_tokens": 2636,
+   "output_tokens": 479,
+   "cost_usd": 0.012498599999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "These guidelines encouraged instructors to clarify their stance on AI usage within their syllabi and throughout the semester.",
+    "While some instructors have banned using AI altogether, many have embraced and integrated this new technology into their curriculum."
+   ],
+   "tone": [
+    "AI solutions have potential to increase productivity and allow the University to create new value for the world.",
+    "However, caution must be used, as information entered into AI tools",
+    "While some instructors have banned using AI altogether, many have embraced and integrated this new technology into their curriculum."
+   ],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "These guidelines encouraged instructors to clarify their stance on AI usage within their syllabi and throughout the semester.",
+    "rationale": "The policy sets no default for students and leaves the stance to each instructor, who is asked to state it in the syllabus, with some instructors banning AI and others integrating it."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "AI solutions have potential to increase productivity and allow the University to create new value for the world.",
+    "rationale": "Sorted sentences. BENEFIT: (1) AI has potential to increase productivity and create new value; (2) instructors encouraged to clarify stance (encouragement, mild); (3) many instructors have embraced and integrated AI into curriculum. RISK: (1) \"However, caution must be used, as information entered into AI tools...\" (a short caveat). PROCEDURE: provost guidelines for academic use; complete required training; second-source link. Counts: benefit 3, risk 1, procedure 3. Benefit outnumbers risk by 2, and the only risk is a short caveat attached to an endorsement, so the tone is positive."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document describes AI only as a productivity tool/technology with cautions and no partner words (collaborator, tutor, assistant, etc.) are used approvingly."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "No sentence in the document mentions disclosing, citing, attributing, or acknowledging AI use; it only says instructors should clarify their AI stance in syllabi."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "These guidelines encouraged instructors to clarify their stance on AI usage within their syllabi and throughout the semester.",
+    "reason": "No default is set. Each instructor decides, and some ban AI while many embrace it."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "balanced",
+    "quote": "However, caution must be used, as information entered into AI tools",
+    "reason": "The policy states a benefit (productivity, new value) and then turns with 'However, caution must be used'. It also requires training and notes that some instructors ban AI while others embrace it. Benefits and cautions carry similar weight and the tone is procedural, so benefits do not clearly dominate."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as a solution or tool. No partner word such as partner, coach or tutor is used."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text has no rule on disclosing, citing or attributing AI use."
+   }
+  },
+  "adjudicator": {
+   "tone": {
+    "label": "balanced",
+    "quote": "However, caution must be used, as information entered into AI tools",
+    "rationale": "The critic's argument wins. The coder counted \"clarify their stance\" as a benefit, but it is a procedural instruction about syllabi. That leaves benefit 2 (productivity and new value; many instructors embraced AI) against risk 1–2 (the \"caution\" sentence; some instructors banning AI). The counts are within 1, and the rest of the text is procedural (training, guidelines, link). The positive threshold of a 2-point margin is not met, and the caution is a full \"However\" turn rather than a short caveat."
+   }
+  }
+ }
+}

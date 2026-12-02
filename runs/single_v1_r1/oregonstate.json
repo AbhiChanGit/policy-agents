@@ -1,0 +1,63 @@
+{
+ "id": "oregonstate",
+ "pipeline": "single",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "Students may use AI tools when course policies explicitly permit it.",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "AI use exists on a spectrum from light assistance at one end to full content generation at the other.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "When you use AI on permitted work, disclose it at the point of submission:",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 2.98,
+   "input_tokens": 2071,
+   "output_tokens": 249,
+   "cost_usd": 0.006207,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "Students may use AI tools when course policies explicitly permit it."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "AI use exists on a spectrum from light assistance at one end to full content generation at the other."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "When you use AI on permitted work, disclose it at the point of submission:"
+   }
+  }
+ }
+}

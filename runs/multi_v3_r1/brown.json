@@ -1,0 +1,177 @@
+{
+ "id": "brown",
+ "pipeline": "multi",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "We cannot sit and wait for this to happen to us.",
+   "source": "coder_upheld",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.63,
+   "input_tokens": 1657,
+   "output_tokens": 224,
+   "cost_usd": 0.0056387,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 4.01,
+   "input_tokens": 1771,
+   "output_tokens": 169,
+   "cost_usd": 0.0054823,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.32,
+   "input_tokens": 2015,
+   "output_tokens": 305,
+   "cost_usd": 0.0067497,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.64,
+   "input_tokens": 1623,
+   "output_tokens": 148,
+   "cost_usd": 0.0050703,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.52,
+   "input_tokens": 1771,
+   "output_tokens": 146,
+   "cost_usd": 0.0050533999999999996,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 5.27,
+   "input_tokens": 2658,
+   "output_tokens": 417,
+   "cost_usd": 0.0082031,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "tone",
+   "wall_s": 5.93,
+   "input_tokens": 2361,
+   "output_tokens": 538,
+   "cost_usd": 0.011988599999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+    "Some examples show how to make it very clear that AI is not appropriate at all for this class."
+   ],
+   "tone": [
+    "We cannot sit and wait for this to happen to us.",
+    "proceed thoughtfully and prudently"
+   ],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "If I could add one thing that we want to underscore, it is that the faculty have full agency to establish their policy.",
+    "rationale": "The text sets no default and leaves the decision to each faculty member, who is expected to communicate expectations clearly up front."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "We cannot sit and wait for this to happen to us.",
+    "rationale": "[code rule from counts b1 r2 p2 main=neither] 1 faculty have full agency: procedure. 2 markers make expectations clear: procedure. 3 AI not appropriate for this class example: risk. 4 cannot sit and wait: benefit (proactive engagement). 5 proceed thoughtfully and prudently: risk (caution).",
+    "benefit_count": 1,
+    "risk_count": 2,
+    "procedure_count": 2,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document only discusses faculty policy and clear expectations about AI use, with no partner words (collaborator, tutor, assistant, etc.) describing AI approvingly."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "No sentence in the document mentions disclosing, citing, attributing or documenting AI use; it only says faculty set their own policies and expectations should be clear."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "the faculty have full agency to establish their policy.",
+    "reason": "No institutional default is stated; each instructor decides, matching instructor_decides."
+   },
+   "tone": {
+    "verdict": "disagree",
+    "suggested_label": "cautious",
+    "quote": "proceed thoughtfully and prudently",
+    "reason": "The coder's quote ('We cannot sit and wait...') does not show balanced weight. The text stresses prudence and clear markers, including that AI may be inappropriate, and it gives no benefits. Risks dominate, so cautious fits better than balanced."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "No partner word describes AI approvingly, so the label is no."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text has no rule or option about disclosure or citation, so the label is not_stated."
+   }
+  },
+  "adjudicator": {
+   "tone": {
+    "label": "balanced",
+    "quote": "We cannot sit and wait for this to happen to us.",
+    "rationale": "The coder's argument won: risk leads benefit by only 1 (b1, r2, p2), which is below the 2-point threshold for cautious, and the text is mainly procedural (faculty agency, clear markers), so main_message is neither and the result is balanced."
+   }
+  }
+ }
+}

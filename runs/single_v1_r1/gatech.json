@@ -1,0 +1,63 @@
+{
+ "id": "gatech",
+ "pipeline": "single",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "permitted_with_conditions",
+   "quote": "Joyner says his policies aren't intended to stop students from using AI.",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "You should never include in your assignment anything that was not written directly by you without proper citation",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.37,
+   "input_tokens": 2058,
+   "output_tokens": 254,
+   "cost_usd": 0.006205,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "permitted_with_conditions",
+    "quote": "Joyner says his policies aren't intended to stop students from using AI."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Students need to learn how to use AI effectively because they'll be expected to do so in the real world."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "You should never include in your assignment anything that was not written directly by you without proper citation"
+   }
+  }
+ }
+}

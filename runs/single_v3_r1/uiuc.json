@@ -1,0 +1,68 @@
+{
+ "id": "uiuc",
+ "pipeline": "single",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "The appropriate use of generative AI varies from course to course.",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "AI programs are not a replacement for critical thinking, analysis, creativity, originality, and problem-solving.",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "document and attribute all AI contributions to your coursework.",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.79,
+   "input_tokens": 2575,
+   "output_tokens": 281,
+   "cost_usd": 0.0065384,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "The appropriate use of generative AI varies from course to course."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "AI programs are not a replacement for critical thinking, analysis, creativity, originality, and problem-solving.",
+    "benefit_count": 1,
+    "risk_count": 2,
+    "procedure_count": 3,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": ""
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "document and attribute all AI contributions to your coursework."
+   }
+  }
+ }
+}

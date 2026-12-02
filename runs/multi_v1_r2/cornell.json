@@ -1,0 +1,179 @@
+{
+ "id": "cornell",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "use of GAI on assignments by students is only allowed when expressly permitted by the faculty member",
+   "source": "critic",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "The most obvious risk is that GAI tools can be used to circumvent learning",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "We recommend using GAI in advanced courses as a tutor or helper in programming, but not as the sole creator of code.",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "instructors can choose to prohibit, to allow with attribution, or to encourage GAI use",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 4.6,
+   "input_tokens": 1742,
+   "output_tokens": 394,
+   "cost_usd": 0.004117999999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.24,
+   "input_tokens": 1885,
+   "output_tokens": 173,
+   "cost_usd": 0.0019223,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.35,
+   "input_tokens": 1749,
+   "output_tokens": 192,
+   "cost_usd": 0.0020987000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.25,
+   "input_tokens": 1736,
+   "output_tokens": 180,
+   "cost_usd": 0.0019774000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.19,
+   "input_tokens": 1725,
+   "output_tokens": 166,
+   "cost_usd": 0.0018363000000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.22,
+   "input_tokens": 2829,
+   "output_tokens": 742,
+   "cost_usd": 0.0129522,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "adjudicator",
+   "dim": "stance",
+   "wall_s": 3.51,
+   "input_tokens": 2129,
+   "output_tokens": 188,
+   "cost_usd": 0.0078843,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "instructors can choose to prohibit, to allow with attribution, or to encourage GAI use",
+    "individual faculty have authority to determine when its use is prohibited, attributed, or encouraged",
+    "use of GAI on assignments by students is only allowed when expressly permitted by the faculty member"
+   ],
+   "tone": [
+    "While these tools have the opportunity to customize the learning experience",
+    "The most obvious risk is that GAI tools can be used to circumvent learning",
+    "students will rely on GAI and will not learn the skills necessary to generate working, understandable, and updatable code"
+   ],
+   "ai_collaboration": [
+    "We recommend using GAI in advanced courses as a tutor or helper in programming, but not as the sole creator of code."
+   ],
+   "disclosure": [
+    "instructors can choose to prohibit, to allow with attribution, or to encourage GAI use",
+    "individual faculty have authority to determine when its use is prohibited, attributed, or encouraged"
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "individual faculty have authority to determine when its use is prohibited, attributed, or encouraged",
+    "rationale": "The policy hands the decision to each instructor, who may prohibit, allow with attribution, or encourage GAI use, so it sets no single default."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "The most obvious risk is that GAI tools can be used to circumvent learning",
+    "rationale": "The policy states both opportunity (customizing learning, GAI as a tutor or helper) and risks (circumventing learning, students not acquiring coding skills) with similar weight, and it largely defers to instructor discretion on use."
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "We recommend using GAI in advanced courses as a tutor or helper in programming, but not as the sole creator of code.",
+    "rationale": "The report approvingly recommends GAI as a \"tutor or helper\" in programming, which is a partner-type role word, and does not use the word only to forbid."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "instructors can choose to prohibit, to allow with attribution, or to encourage GAI use",
+    "rationale": "Attribution appears only as one option that individual instructors may choose, not as a general rule requiring students to disclose AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "disagree",
+    "suggested_label": "prohibited_by_default",
+    "quote": "use of GAI on assignments by students is only allowed when expressly permitted by the faculty member",
+    "reason": "This sets a default: student GAI use is not allowed unless the instructor expressly permits it. The tie-break says to code the default when both a default and an instructor override exist. The 'instructors choose' language is the override, not the default."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "The most obvious risk is that GAI tools can be used to circumvent learning",
+    "reason": "The text weighs opportunities (customizing learning, a tutor role) against risks (circumventing learning, weak coding skills) about equally, so balanced is reasonable."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "We recommend using GAI in advanced courses as a tutor or helper in programming, but not as the sole creator of code.",
+    "reason": "'Tutor' is a listed partner word and is used approvingly as a recommended role, not to forbid."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "instructors can choose to prohibit, to allow with attribution, or to encourage GAI use",
+    "reason": "Attribution is only one option an instructor may choose. There is no general rule requiring all students to disclose, so instructor_sets fits."
+   }
+  },
+  "adjudicator": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "use of GAI on assignments by students is only allowed when expressly permitted by the faculty member",
+    "rationale": "The critic's argument won: the text states an explicit default (not allowed unless the faculty member expressly permits it), and the tie-break says to code the default rather than the instructor-choice override."
+   }
+  }
+ }
+}

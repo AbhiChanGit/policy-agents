@@ -1,0 +1,162 @@
+{
+ "id": "harvard",
+ "pipeline": "multi",
+ "version": "v2",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "All faculty are required to inform students of the policies governing generative AI use in class.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Harvard supports responsible experimentation with generative AI tools",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "instructor_sets",
+   "quote": "Any such use must be appropriately acknowledged and cited.",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 3.71,
+   "input_tokens": 1729,
+   "output_tokens": 369,
+   "cost_usd": 0.0073767,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 4.49,
+   "input_tokens": 1915,
+   "output_tokens": 328,
+   "cost_usd": 0.0076483,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 4.52,
+   "input_tokens": 2108,
+   "output_tokens": 388,
+   "cost_usd": 0.0080804,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.08,
+   "input_tokens": 1695,
+   "output_tokens": 150,
+   "cost_usd": 0.0053783,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.85,
+   "input_tokens": 1853,
+   "output_tokens": 183,
+   "cost_usd": 0.0057514,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 6.6,
+   "input_tokens": 2745,
+   "output_tokens": 746,
+   "cost_usd": 0.0118411,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "We specifically forbid the use of ChatGPT or any other generative artificial intelligence (AI) tools",
+    "The default is that such use is disallowed unless otherwise stated.",
+    "This course encourages students to explore the use of generative artificial intelligence (GAI) tools",
+    "it is the student’s responsibility to conform to expectations for each course",
+    "All faculty are required to inform students of the policies governing generative AI use in class."
+   ],
+   "tone": [
+    "Harvard supports responsible experimentation with generative AI tools",
+    "This course encourages students to explore the use of generative artificial intelligence (GAI) tools",
+    "We specifically forbid the use of ChatGPT or any other generative artificial intelligence (AI) tools"
+   ],
+   "ai_collaboration": [],
+   "disclosure": [
+    "Any such use must be appropriately acknowledged and cited."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "All faculty are required to inform students of the policies governing generative AI use in class.",
+    "rationale": "The guidance sets no university-wide default and instead has each instructor choose and communicate a policy, with sample language ranging from forbidding to encouraging GAI, so the decision rests with each instructor."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Harvard supports responsible experimentation with generative AI tools",
+    "rationale": "Sorting sentences: PROCEDURE: (1) faculty must inform students of policies, (2) articulate the policy clearly, (3) student responsibility to conform to course expectations, (4) use must be acknowledged and cited. RISK: (1) \"We specifically forbid the use of ChatGPT or any other generative AI tools\", (2) \"The default is that such use is disallowed unless otherwise stated.\" BENEFIT: (1) \"This course encourages students to explore the use of GAI tools\", (2) \"Harvard supports responsible experimentation with generative AI tools\". Counts: benefit 2, risk 2, procedure 4. Counts are equal and within 1; neither side is the main message, since the text is mostly procedural guidance for instructors, with sample policy language spanning both restrictive and permissive options. Balanced applies."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The document treats generative AI only as a tool to be permitted, forbidden, or cited, with no partner words (collaborator, tutor, coach, assistant) used approvingly."
+   },
+   "disclosure": {
+    "label": "instructor_sets",
+    "quote": "Any such use must be appropriately acknowledged and cited.",
+    "rationale": "The acknowledgment rule appears only in a sample syllabus statement (\"This course encourages students...\") for one policy option, while the general rule is that each instructor sets the policy, so it is not a general requirement."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "All faculty are required to inform students of the policies governing generative AI use in class.",
+    "reason": "Faculty set the policy. The forbid, default-disallowed and encourage lines are sample course statements, which describe one course and not an institutional default."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The document gives similar weight to prohibition and encouragement, and the rest is procedural. Balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as a tool to be used or forbidden. No partner word is used approvingly."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Any such use must be appropriately acknowledged and cited.",
+    "reason": "The citation requirement appears inside a sample course statement, not a general institutional rule, so instructor_sets applies."
+   }
+  },
+  "adjudicator": {}
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "id": "ucsd",
+ "pipeline": "multi",
+ "version": "v3",
+ "final": {
+  "stance": {
+   "label": "encouraged",
+   "quote": "The consortium offers six turnkey courses that integrate generative AI into the curriculum.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "positive",
+   "quote": "Industry, meanwhile, now expects new software engineers to be fluent in these tools.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 2.94,
+   "input_tokens": 1629,
+   "output_tokens": 223,
+   "cost_usd": 0.0023967000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 2.88,
+   "input_tokens": 1734,
+   "output_tokens": 173,
+   "cost_usd": 0.0019072000000000002,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.75,
+   "input_tokens": 1998,
+   "output_tokens": 361,
+   "cost_usd": 0.0038136,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.94,
+   "input_tokens": 1595,
+   "output_tokens": 141,
+   "cost_usd": 0.0015733000000000003,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 2.87,
+   "input_tokens": 1743,
+   "output_tokens": 142,
+   "cost_usd": 0.0015981,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 3.73,
+   "input_tokens": 2633,
+   "output_tokens": 399,
+   "cost_usd": 0.004257099999999999,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "UC San Diego has been teaching students how to program with large language models for several years.",
+    "The consortium offers six turnkey courses that integrate generative AI into the curriculum."
+   ],
+   "tone": [
+    "They have transformed the way programmers write software.",
+    "Industry, meanwhile, now expects new software engineers to be fluent in these tools."
+   ],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "encouraged",
+    "quote": "The consortium offers six turnkey courses that integrate generative AI into the curriculum.",
+    "rationale": "The text describes integrating generative AI into the curriculum and teaching students to program with LLMs, which indicates active encouragement of genAI use and learning."
+   },
+   "tone": {
+    "label": "positive",
+    "quote": "Industry, meanwhile, now expects new software engineers to be fluent in these tools.",
+    "rationale": "[code rule from counts b4 r0 p0 main=benefit] 1. \"They have transformed the way programmers write software.\" - benefit (opportunity/workforce change). 2. \"The consortium offers six turnkey courses...\" - benefit (enabling AI use in curriculum). 3. \"UC San Diego has been teaching students how to program with LLMs...\" - benefit (learning value/encouragement). 4. \"Industry expects new engineers to be fluent...\" - benefit (career/workforce need).",
+    "benefit_count": 4,
+    "risk_count": 0,
+    "procedure_count": 0,
+    "main_message": "benefit",
+    "model_label": "positive"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The text describes generative AI and LLMs as tools to program with and skills industry expects, with no partner/collaborator/tutor/assistant framing."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The document is a news piece about integrating generative AI into CS courses and contains no sentence about students disclosing, citing, or attributing AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "The consortium offers six turnkey courses that integrate generative AI into the curriculum.",
+    "reason": "Integration of genAI into the curriculum and teaching students to program with LLMs matches 'encouraged'."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "Industry, meanwhile, now expects new software engineers to be fluent in these tools.",
+    "reason": "Benefits dominate; no risks mentioned, so positive."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "AI is described only as a tool to program with; no partner word such as partner, collaborator, coach or tutor appears."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text says nothing about disclosure, citation or attribution."
+   }
+  },
+  "adjudicator": {}
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "id": "stonybrook",
+ "pipeline": "multi",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "prohibited_by_default",
+   "quote": "AI may be used in undergraduate classes if and only if the instructor permits it in writing.",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "AI may be used for brainstorming ideas, for exam preparation, for finding initial information.",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "AI use must be attributed (e.g., you must cite your sources and how they were used).",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "extractor",
+   "dim": null,
+   "wall_s": 4.07,
+   "input_tokens": 1762,
+   "output_tokens": 433,
+   "cost_usd": 0.0081487,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 3.29,
+   "input_tokens": 1986,
+   "output_tokens": 178,
+   "cost_usd": 0.0064323,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.69,
+   "input_tokens": 1766,
+   "output_tokens": 203,
+   "cost_usd": 0.0062859000000000005,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 3.36,
+   "input_tokens": 1748,
+   "output_tokens": 158,
+   "cost_usd": 0.0056703,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 3.17,
+   "input_tokens": 1711,
+   "output_tokens": 151,
+   "cost_usd": 0.0055732,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.6,
+   "input_tokens": 2828,
+   "output_tokens": 444,
+   "cost_usd": 0.0099682,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [
+    "AI may not be used as a wholesale substitute for the work expected of students.",
+    "AI may be used in undergraduate classes if and only if the instructor permits it in writing.",
+    "AI may be used in graduate classes if and only if the instructor permits it in writing.",
+    "must publish it on their class website, in syllabi, and/or in assignment documents.",
+    "AI should have very limited use in theses and dissertations, and then only if it is integral to the work itself.",
+    "AI may be used for brainstorming ideas, for exam preparation, for finding initial information."
+   ],
+   "tone": [
+    "AI may not be used as a wholesale substitute for the work expected of students.",
+    "designed to protect both instructors and students from potential pitfalls.",
+    "AI may be used for brainstorming ideas, for exam preparation, for finding initial information."
+   ],
+   "ai_collaboration": [
+    "AI may be used for brainstorming ideas, for exam preparation, for finding initial information."
+   ],
+   "disclosure": [
+    "AI use must be attributed (e.g., you must cite your sources and how they were used)."
+   ]
+  },
+  "coders": {
+   "stance": {
+    "label": "prohibited_by_default",
+    "quote": "AI may be used in undergraduate classes if and only if the instructor permits it in writing.",
+    "rationale": "The policy bars AI use in undergraduate and graduate classes unless the instructor permits it in writing, which makes prohibition the default with an instructor override."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "AI may be used for brainstorming ideas, for exam preparation, for finding initial information.",
+    "rationale": "The policy is mostly procedural and permission-based, with restrictions (attribution, instructor written permission, limited thesis use) and permitted uses (brainstorming, exam prep) given similar weight, so neither benefits nor risks dominate."
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The policy treats AI only as a permitted resource/tool (brainstorming, exam prep, finding information) with restrictions, and uses no partner words like collaborator, tutor, coach or assistant."
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "AI use must be attributed (e.g., you must cite your sources and how they were used).",
+    "rationale": "The department policy states as a general rule that AI use must be attributed, with sources cited and how they were used."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI may be used in undergraduate classes if and only if the instructor permits it in writing.",
+    "reason": "The 'if and only if the instructor permits it in writing' language makes prohibition the default, with instructor permission as the override."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI may be used for brainstorming ideas, for exam preparation, for finding initial information.",
+    "reason": "The policy gives restrictions and permitted uses similar weight and is largely procedural, so balanced fits."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The document uses no partner words. It describes AI only as a tool or resource, so 'no' is correct."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "AI use must be attributed (e.g., you must cite your sources and how they were used).",
+    "reason": "This is a general rule that students must attribute AI use, which matches 'required'."
+   }
+  },
+  "adjudicator": {}
+ }
+}

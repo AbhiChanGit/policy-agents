@@ -1,0 +1,63 @@
+{
+ "id": "uw",
+ "pipeline": "single",
+ "version": "v1",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "Since there is no single university-wide UW AI policy",
+   "grounded": true,
+   "source": "single"
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Generative AI tools can be valuable aids for learning when used thoughtfully",
+   "grounded": true,
+   "source": "single"
+  },
+  "ai_collaboration": {
+   "label": "yes",
+   "quote": "reviewed with UW Copilot as your research partner",
+   "grounded": true,
+   "source": "single"
+  },
+  "disclosure": {
+   "label": "required",
+   "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards.",
+   "grounded": true,
+   "source": "single"
+  }
+ },
+ "calls": [
+  {
+   "agent": "single_agent",
+   "dim": null,
+   "wall_s": 3.19,
+   "input_tokens": 2022,
+   "output_tokens": 263,
+   "cost_usd": 0.002836,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "single_agent": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "Since there is no single university-wide UW AI policy"
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Generative AI tools can be valuable aids for learning when used thoughtfully"
+   },
+   "ai_collaboration": {
+    "label": "yes",
+    "quote": "reviewed with UW Copilot as your research partner"
+   },
+   "disclosure": {
+    "label": "required",
+    "quote": "Failure to disclose AI use will be considered a violation of academic integrity standards."
+   }
+  }
+ }
+}

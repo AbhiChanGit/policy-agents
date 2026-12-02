@@ -1,0 +1,145 @@
+{
+ "id": "mit",
+ "pipeline": "multi",
+ "version": "v4",
+ "final": {
+  "stance": {
+   "label": "instructor_decides",
+   "quote": "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+   "source": "coder",
+   "grounded": true
+  },
+  "tone": {
+   "label": "balanced",
+   "quote": "Every class should have a clear and prominently posted policy on the use of generative AI;",
+   "source": "coder",
+   "grounded": true
+  },
+  "ai_collaboration": {
+   "label": "no",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  },
+  "disclosure": {
+   "label": "not_stated",
+   "quote": "",
+   "source": "coder",
+   "grounded": true
+  }
+ },
+ "calls": [
+  {
+   "agent": "coder_stance",
+   "dim": "stance",
+   "wall_s": 2.93,
+   "input_tokens": 1692,
+   "output_tokens": 177,
+   "cost_usd": 0.0053048,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_tone",
+   "dim": "tone",
+   "wall_s": 3.76,
+   "input_tokens": 1981,
+   "output_tokens": 322,
+   "cost_usd": 0.0067837,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_collab",
+   "dim": "ai_collaboration",
+   "wall_s": 2.9,
+   "input_tokens": 1592,
+   "output_tokens": 147,
+   "cost_usd": 0.004994800000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "coder_disclosure",
+   "dim": "disclosure",
+   "wall_s": 2.65,
+   "input_tokens": 1743,
+   "output_tokens": 138,
+   "cost_usd": 0.0049199,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  },
+  {
+   "agent": "critic",
+   "dim": null,
+   "wall_s": 4.51,
+   "input_tokens": 2692,
+   "output_tokens": 444,
+   "cost_usd": 0.008609100000000001,
+   "model": "claude-sonnet-5-5",
+   "attempts": 1
+  }
+ ],
+ "trace": {
+  "extractor": {
+   "stance": [],
+   "tone": [],
+   "ai_collaboration": [],
+   "disclosure": []
+  },
+  "coders": {
+   "stance": {
+    "label": "instructor_decides",
+    "quote": "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+    "rationale": "MIT sets no default and leaves each class's instructor to post a policy stating whether AI is prohibited, allowed, or required."
+   },
+   "tone": {
+    "label": "balanced",
+    "quote": "Every class should have a clear and prominently posted policy on the use of generative AI;",
+    "rationale": "[code rule from counts b0 r0 p5 main=neither] 1 no Institute-wide requirements: procedure. 2 every class should post policy: procedure. 3 easily understandable format to communicate permitted: procedure. 4 policies should include rationale: procedure. 5 students sure about when AI prohibited, allowed, or required: procedure (neutral, covers both sides).",
+    "benefit_count": 0,
+    "risk_count": 0,
+    "procedure_count": 5,
+    "main_message": "neither",
+    "model_label": "balanced"
+   },
+   "ai_collaboration": {
+    "label": "no",
+    "quote": "",
+    "rationale": "The policy only addresses communicating when AI is prohibited, allowed, or required, and never describes AI with a partner word such as collaborator, tutor, or assistant."
+   },
+   "disclosure": {
+    "label": "not_stated",
+    "quote": "",
+    "rationale": "The text covers posting AI policies and what is permitted, but no sentence mentions disclosing, citing, or attributing AI use."
+   }
+  },
+  "critic": {
+   "stance": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "For fall 2026, as in previous years, there are no Institute-wide requirements for setting policies on AI use in classes",
+    "reason": "No institutional default; each class/instructor sets its own policy, matching instructor_decides."
+   },
+   "tone": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "The committee emphasizes how important it is that our students feel sure about when, where, and why AI is prohibited, allowed, or required.",
+    "reason": "Procedural and neutral text, with no benefit or risk emphasis. Balanced covers procedural or neutral content. The coder's quote supports clarity of policy, which fits this reading."
+   },
+   "ai_collaboration": {
+    "verdict": "agree",
+    "suggested_label": "no",
+    "quote": "",
+    "reason": "No partner word describing AI appears in the text."
+   },
+   "disclosure": {
+    "verdict": "agree",
+    "suggested_label": "",
+    "quote": "",
+    "reason": "The text never mentions students disclosing, citing or attributing AI use, so not_stated fits."
+   }
+  },
+  "adjudicator": {}
+ }
+}
